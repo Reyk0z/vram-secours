@@ -168,3 +168,4 @@ pas l'iSCSI : favorable, mais pas une preuve.
 - Dépôt rendu public.
 - Projet présenté sur LinkedIn, avec le schéma `docs/images/vram-secours.png`.
 - État annoncé : fonctionne en simulation (4 machines sur 4), jamais essayé sur une vraie carte graphique.
+- Post LinkedIn retiré le jour même. Le dépôt reste public.
