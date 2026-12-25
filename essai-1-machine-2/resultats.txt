@@ -44,3 +44,10 @@
 10:53:26   passe par notre disque : 1,736 Mo ecrits, 856 Mo lus, dont 856 Mo depuis la carte et 0 Mo depuis le SSD ; retards de la carte 0, pire lecture 11.1 ms
 10:53:26 [REUSSI] Charge avec-carte : pages exactes - code 0
 10:53:26   pagefile \??\P:\pagefile.sys : 896 Mo, utilise 354 Mo, pic 895 Mo
+10:53:32 VRAM liberee en 94.3 ms
+10:54:35 [pression] VITESSE 5320 Mo/s sur 24 tours, RAM pleine
+10:54:35 [pression] FIN tours=24 pages=3344640 fausses=0 DONNEES EXACTES
+10:54:35   passe par notre disque : 0 Mo ecrits, 16 Mo lus, dont 0 Mo depuis la carte et 15 Mo depuis le SSD ; retards de la carte 0, pire lecture 11.1 ms
+10:54:35 [REUSSI] Charge sans-carte : pages exactes - code 0
+10:54:35 VRAM reprise en 35 ms
+10:54:35 [MESURE]  Vitesse de la charge : 83 Mo/s avec la carte, 5320 Mo/s avec le SSD seul, soit x0.02
