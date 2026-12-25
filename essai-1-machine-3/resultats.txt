@@ -56,3 +56,5 @@
 10:53:31 [REUSSI] 5. Programme tue, 1 sur 3 - reprise en 2.1 s, VRAM retrouvee intacte par la doublure : True
 10:53:53 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=418 ecritures=0 blocs_depuis_vram=3832 blocs_depuis_ssd=0 mo_lus=14 mo_ecrits=0 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=0 journal_plein=0 retards_carte=0 pire_lecture_ms=4.6
 10:53:53 [REUSSI] 5. Programme tue, 2 sur 3 - reprise en 0.6 s, VRAM retrouvee intacte par la doublure : True
+10:54:10 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=173 ecritures=0 blocs_depuis_vram=1042 blocs_depuis_ssd=0 mo_lus=4 mo_ecrits=0 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=0 journal_plein=0 retards_carte=0 pire_lecture_ms=1.1
+10:54:10 [REUSSI] 5. Programme tue, 3 sur 3 - reprise en 1.0 s, VRAM retrouvee intacte par la doublure : True
