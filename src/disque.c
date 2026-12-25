@@ -946,7 +946,7 @@ static int essai_carte(void) {
 
 int main(int argc, char **argv) {
     const char *fichier = NULL;
-    int i, j, doublure = 0, essai = 0;
+    int i, j, doublure = 0, essai = 0, carte = 0;
     sock_t l;
     for (i = 1; i < argc; i++) {
         const char *v = i + 1 < argc ? argv[i + 1] : "";
@@ -956,8 +956,10 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--port")) { g_port = atoi(v); i++; }
         else if (!strcmp(argv[i], "--doublure")) doublure = 1;
         else if (!strcmp(argv[i], "--essai-carte")) essai = 1;
+        else if (!strcmp(argv[i], "--carte")) { carte = atoi(v); i++; }      /* lance par le programme lui-meme */
         else { fprintf(stderr, "option inconnue : %s\n", argv[i]); return 1; }
     }
+    if (carte) return vram_ouvrier(g_vram_octets, g_port, (uint32_t)carte);
     if (essai && !g_vram_octets) g_vram_octets = 1024ull << 20;
     if (!essai && (!fichier || !g_taille)) { fprintf(stderr, "usage : disque --fichier F --taille-mo N --vram-mo M [--port P] [--doublure]\n"); return 1; }
     g_places = (uint32_t)(g_vram_octets / BLOC);
@@ -1017,7 +1019,7 @@ int main(int argc, char **argv) {
 
     /* Decide de l'etat de la VRAM AVANT d'accepter Windows. */
     if (doublure && !g_j->vram_ouverte) note("VRAM rendue avant la reprise : elle reste libre", -1);
-    else if (doublure && g_vram_tenue && g_vram_tenue == g_j->vram_numero) { g_vram_active = 1; note("VRAM heritee, contenu intact", -1); }
+    else if (doublure && g_vram_tenue && g_vram_tenue == g_j->vram_numero) { vram_herite(); g_vram_active = 1; note("VRAM heritee, contenu intact", -1); }
     else {
         if (g_vram_tenue) { vram_libere(); g_vram_tenue = 0; }
         if (vram_demarre()) note("VRAM indisponible : service par le SSD seul", -1);

@@ -20,6 +20,8 @@ uint64_t vram_ram(uint64_t octets);     /* RAM a garder verrouillee pour s'en se
 int  vram_reserve(uint64_t octets, int port, int neuve, uint32_t numero);   /* 0 = reussi */
 void vram_libere(void);                 /* rend la main tout de suite */
 int  vram_rendue(int ms);               /* attend que tout soit vraiment rendu ; 1 = oui */
+void vram_herite(void);                 /* la doublure prend la suite du disque */
+int  vram_ouvrier(uint64_t octets, int port, uint32_t numero);      /* le programme qui parle a la carte */
 int  vram_ecrit(uint64_t ou, const void *d, uint32_t n);
 int  vram_lit(uint64_t ou, void *d, uint32_t n);
 #ifdef __cplusplus

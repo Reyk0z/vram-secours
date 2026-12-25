@@ -30,14 +30,17 @@ function Commande($q) {
     } catch { 'pas de reponse : ' + $_.Exception.Message }
 }
 function Chiffre($texte, $nom) { if ($texte -match "$nom=([\d.]+)") { [double]$Matches[1] } else { 0 } }
+# Un disque et une doublure ; pas l'ouvrier de la carte graphique.
+function Serveurs { Get-CimInstance Win32_Process -Filter "Name='disque.exe'" | Where-Object { $_.CommandLine -notmatch '--carte' } | ForEach-Object { $_.ProcessId } }
+function Ouvriers { Get-CimInstance Win32_Process -Filter "Name='disque.exe'" | Where-Object { $_.CommandLine -match '--carte' } | ForEach-Object { $_.ProcessId } }
 function Lance($nom, $plus) {
-    $avant = @(Get-Process disque -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
+    $avant = @(Serveurs)
     $warp = if ($gh) { 'set VRAM_LOGICIELLE=1&& ' } else { '' }
     $l = 'cmd.exe /c "{5}"{0}" --fichier C:\vram-secours.bin --taille-mo {1} --vram-mo {1} {2} > "{3}\{4}.txt" 2>&1"' -f $disque, $mo, $plus, $sortie, $nom, $warp
     Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $l; CurrentDirectory = $la } | Out-Null
     for ($i = 0; $i -lt 60; $i++) {
-        $x = Get-Process disque -ErrorAction SilentlyContinue | Where-Object { $_.Id -notin $avant } | Select-Object -First 1
-        if ($x) { return $x.Id }
+        $x = @(Serveurs) | Where-Object { $_ -notin $avant } | Select-Object -First 1
+        if ($x) { return $x }
         Start-Sleep -Milliseconds 500
     }
     throw "le programme $nom ne demarre pas"
@@ -76,7 +79,7 @@ function Refus {
     if (Get-PSDrive P -ErrorAction SilentlyContinue) { return 'le lecteur P: existe deja : redemarre ce PC loue avant de recommencer.' }
     Write-Host ''
     Write-Host 'Ce test peut figer ce PC. Il doit etre LOUE et ne rien contenir d''important.' -ForegroundColor Yellow
-    if ((Read-Host 'Tape LOUE pour continuer') -ne 'LOUE') { return 'annule, rien n''a ete modifie.' }
+    if ("$(Read-Host 'Tape LOUE pour continuer')".Trim() -ne 'LOUE') { return 'annule, rien n''a ete modifie.' }
 }
 
 # Attend la fin d'un programme en donnant signe de vie : la derniere ligne lue dit quand Windows s'est fige.
@@ -194,7 +197,7 @@ function Essai {
 
     # --- 5 : pannes, RAM pleine
     Note '--- Pannes : le programme est tue 3 fois pendant que la RAM est pleine'
-    $pp = Start-Process $outils -ArgumentList 'pression', (Charge), 150 -PassThru -WindowStyle Hidden -RedirectStandardOutput "$sortie\pannes.txt" -RedirectStandardError "$sortie\pannes-erreurs.txt"
+    $pp = Start-Process $outils -ArgumentList 'pression', (Charge), 200 -PassThru -WindowStyle Hidden -RedirectStandardOutput "$sortie\pannes.txt" -RedirectStandardError "$sortie\pannes-erreurs.txt"
     $null = $pp.Handle
     $plein = $false
     for ($i = 0; $i -lt 40 -and -not $plein; $i++) {
@@ -215,6 +218,15 @@ function Essai {
         if ($n -lt 3) { $m = $n + 1; $suivant = Lance "doublure$m" '--doublure'; if (-not (Attends "$sortie\doublure$m.txt" 'doublure prete' 90)) { Bilan "Doublure $m prete" $false '' }; Start-Sleep 3 }
         Garde
     }
+    # La carte plante a son tour : tout doit continuer par le SSD, puis repartir avec la carte.
+    foreach ($o in @(Ouvriers)) { Stop-Process -Id $o -Force }
+    Start-Sleep 15
+    $e = Commande 'etat'; Note $e
+    Bilan '5. Programme de la carte tue : le SSD prend le relais' ($e -match 'mo_lus' -and -not $pp.HasExited) ''
+    $r = Commande 'liberer'; $r = Commande 'reprendre'; Note $r; Start-Sleep 10
+    $e = Commande 'etat'
+    Bilan '5. Carte reprise apres sa panne' ($r -match 'VRAM reprise' -and $e -match 'active=1') ''
+    Garde
     Suit $pp "$sortie\pannes.txt" 600
     if (-not $pp.HasExited) { Bilan '5. Exactitude' $false 'la charge ne finit pas'; return }
     $fin = Get-Content "$sortie\pannes.txt" -Tail 1; Note $fin

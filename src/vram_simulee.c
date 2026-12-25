@@ -44,3 +44,6 @@ int vram_lit(uint64_t ou, void *d, uint32_t n) {
     memcpy(d, (uint8_t *)zone.p + ou, n);
     return 0;
 }
+
+void vram_herite(void) { }
+int  vram_ouvrier(uint64_t octets, int port, uint32_t numero) { (void)octets; (void)port; (void)numero; return 1; }
