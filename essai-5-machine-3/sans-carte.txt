@@ -1,0 +1,4 @@
+[attentes] PLEIN
+[attentes] ACCES=1020 par seconde, dont 47 par seconde a aller chercher (4.7 %)
+[attentes] ATTENTE mediane=5494 us ; 10 % sous 290, 25 % sous 337, 75 % sous 20146, 99 % sous 122042, pire 8594728 us ; 100 % du temps a attendre
+[attentes] FIN fausses=0 DONNEES EXACTES
