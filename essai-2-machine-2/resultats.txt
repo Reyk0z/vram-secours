@@ -77,3 +77,17 @@
 11:12:29 [REUSSI] 5. Programme tue, 2 sur 3 - reprise en 0.9 s, VRAM retrouvee intacte par la doublure : True
 11:12:47 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=229 ecritures=0 blocs_depuis_vram=805 blocs_depuis_ssd=123 mo_lus=3 mo_ecrits=0 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=0 journal_plein=0 retards_carte=12 pire_lecture_ms=112.5
 11:12:47 [REUSSI] 5. Programme tue, 3 sur 3 - reprise en 0.6 s, VRAM retrouvee intacte par la doublure : True
+11:15:08 [pression] FIN tours=11 pages=3526912 fausses=0 DONNEES EXACTES
+11:15:08 [REUSSI] 5. Exactitude de toutes les pages apres les pannes - 
+11:15:09   RAM libre 13718 / 16378 Mo ; memoire promise : reste 24377 sur 28278 Mo
+11:15:09   pagefile \??\D:\pagefile.sys : 11003 Mo, utilise 1226 Mo, pic 12790 Mo
+11:15:09   pagefile \??\P:\pagefile.sys : 896 Mo, utilise 125 Mo, pic 895 Mo
+11:15:16 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+11:15:16 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+11:15:16 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+11:15:16 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+11:15:16 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+11:15:16 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+11:15:16 evenement Microsoft-Windows-Ntfs 98 : Volume P: (\Device\HarddiskVolume6) is healthy.  No action is needed.
+11:15:16 evenement iScsiPrt 67 : If Digest support selected for iSCSI Session, Will use Processor support for Digest computation.
+11:15:16 === FIN : 0 echec(s), en 11 min. Windows repond toujours. ===
