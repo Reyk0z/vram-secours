@@ -163,3 +163,8 @@ pas l'iSCSI : favorable, mais pas une preuve.
 - Le dépôt reste privé pour l'instant.
 - Documentation complète ajoutée : README avec avertissement, `docs/etapes.md`, `docs/fonctionnement.md`, `docs/essais.md`.
 - Retours des autres : modèles de rapport de test, de bug et d'idée, modèle de pull request, `CONTRIBUTING.md`.
+
+## 2026-12-25 - Publication
+- Dépôt rendu public.
+- Projet présenté sur LinkedIn, avec le schéma `docs/images/vram-secours.png`.
+- État annoncé : fonctionne en simulation (4 machines sur 4), jamais essayé sur une vraie carte graphique.
