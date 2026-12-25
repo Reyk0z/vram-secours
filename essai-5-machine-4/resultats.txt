@@ -77,3 +77,7 @@
 13:17:02 [REUSSI] 5. Programme tue, 2 sur 3 - reprise en 0.2 s, VRAM retrouvee intacte par la doublure : True
 13:17:24 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=145 ecritures=2292 blocs_depuis_vram=287 blocs_depuis_ssd=1280 mo_lus=1 mo_ecrits=142 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=12646 journal_plein=0 retards_carte=0 pire_lecture_ms=0.4 garde_en_ram_mo=35
 13:17:24 [REUSSI] 5. Programme tue, 3 sur 3 - reprise en 0.3 s, VRAM retrouvee intacte par la doublure : True
+13:17:52 vram=LOGICIELLE (WARP, donc de la RAM) active=0 lectures=8319 ecritures=8192 blocs_depuis_vram=452 blocs_depuis_ssd=119256 mo_lus=462 mo_ecrits=505 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=1353 retards_carte=1 pire_lecture_ms=106.3 garde_en_ram_mo=35
+13:17:52 [REUSSI] 5. Programme de la carte tue : le SSD prend le relais - 
+13:17:52 VRAM reprise en 100 ms
+13:18:04 [REUSSI] 5. Carte reprise apres sa panne - 
