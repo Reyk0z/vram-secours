@@ -1,0 +1,29 @@
+12:41:30 === ETAPE B - GITHUB ACTIONS - CARTE LOGICIELLE (DE LA RAM), NE PROUVE PAS LA VITESSE ===
+12:41:30 Machine : Microsoft Windows Server 2025 Datacenter, build 10.0.26100, Microsoft Corporation Virtual Machine, 4 coeurs, 16,379 Mo de RAM
+12:41:30 Carte graphique : Microsoft Hyper-V Video, pilote 10.0.26100.1150
+12:41:31 Disque : Microsoft NVMe Direct Disk v2, NVMe, SSD, 220 Go
+12:41:31 Disque : Virtual_Disk NVME Premium, NVMe, SSD, 150 Go
+12:41:32 Compression de memoire de Windows : False
+12:41:32   RAM libre 13578 / 16378 Mo ; memoire promise : reste 16654 sur 19322 Mo
+12:41:32   pagefile \??\C:\pagefile.sys : 2944 Mo, utilise 0 Mo, pic 0 Mo
+12:41:36 [carte] avant : RAM libre 13577 Mo, memoire promise restante 16653 Mo
+12:41:36 [carte] LOGICIELLE (WARP, donc de la RAM) ; Windows nous en accorde 7523 Mo, deja pris 0 Mo
+12:41:36 [carte] LOGICIELLE (WARP, donc de la RAM) : 1152 Mo reserves en 69 ms
+12:41:36 [carte] VRAM prise  : RAM libre 13573 Mo, memoire promise restante 15493 Mo
+12:41:36 [carte] ecriture de toute la VRAM en 1.09 s
+12:41:36 [carte] relecture et controle de toute la VRAM en 0.75 s
+12:41:36 [carte] VRAM remplie : RAM libre 12420 Mo, memoire promise restante 15495 Mo
+12:41:36 [carte] lecture  de   4 Ko au hasard : mediane 34 us, 99 % sous 133 us, pire 245 us, soit 0.1 Go/s
+12:41:36 [carte] ecriture de   4 Ko au hasard : mediane 33 us, 99 % sous 58 us, pire 227 us, soit 0.1 Go/s
+12:41:36 [carte] lecture  de 256 Ko au hasard : mediane 134 us, 99 % sous 256 us, pire 559 us, soit 2.0 Go/s
+12:41:36 [carte] ecriture de 256 Ko au hasard : mediane 125 us, 99 % sous 197 us, pire 300 us, soit 2.1 Go/s
+12:41:36 [carte] VRAM rendue en 106 ms
+12:41:36 [carte] apres : RAM libre 13361 Mo, memoire promise restante 16158 Mo
+12:41:36 [carte] morceaux faux : 0, retards : 0 : DONNEES EXACTES
+12:41:36 [REUSSI] 1. La carte : tout ecrire, tout relire, tout verifier - 1152 Mo
+12:48:13 --- Windows tout seul, sans nous (15243 Mo)
+12:48:13 [attentes] PLEIN
+12:48:13 [attentes] ACCES=1924 par seconde, dont 96 par seconde a aller chercher (5.0 %)
+12:48:13 [attentes] ATTENTE mediane=8784 us ; 10 % sous 4243, 25 % sous 8033, 75 % sous 10768, 99 % sous 35590, pire 66904 us ; 99 % du temps a attendre
+12:48:13 [attentes] FIN fausses=0 DONNEES EXACTES
+12:48:13 [REUSSI] Windows tout seul, sans nous : pages exactes - code 0
