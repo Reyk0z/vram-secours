@@ -73,3 +73,5 @@
 11:11:28 --- Pannes : le programme est tue 3 fois pendant que la RAM est pleine
 11:12:07 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=7566 ecritures=4259 blocs_depuis_vram=113477 blocs_depuis_ssd=0 mo_lus=443 mo_ecrits=139 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=16383 journal_plein=60 retards_carte=0 pire_lecture_ms=0.7
 11:12:07 [REUSSI] 5. Programme tue, 1 sur 3 - reprise en 13.6 s, VRAM retrouvee intacte par la doublure : True
+11:12:29 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=380 ecritures=77 blocs_depuis_vram=751 blocs_depuis_ssd=139 mo_lus=3 mo_ecrits=4 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=532 journal_plein=0 retards_carte=18 pire_lecture_ms=113.9
+11:12:29 [REUSSI] 5. Programme tue, 2 sur 3 - reprise en 0.9 s, VRAM retrouvee intacte par la doublure : True
