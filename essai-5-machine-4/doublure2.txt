@@ -1,1 +1,6 @@
 [disque] doublure prete, en attente
+[disque] le programme principal a disparu : je reprends le disque ; blocs en attente : 0
+[disque] VRAM heritee, contenu intact
+[disque] a l'ecoute, port 3260
+[disque] Windows est connecte au disque, session 1
+[disque] VRAM complete, 35 Mo gardes en RAM
