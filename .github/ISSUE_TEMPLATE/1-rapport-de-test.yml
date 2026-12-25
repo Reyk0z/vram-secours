@@ -1,0 +1,77 @@
+name: Rapport de test
+description: Partager le résultat d'un essai, réussi ou non
+title: "[Test] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Un échec bien décrit est aussi utile qu'une réussite.
+        **Ce prototype peut figer Windows.** N'essayez que sur une machine jetable ou dédiée aux tests, jamais sur votre PC principal.
+  - type: checkboxes
+    id: securite
+    attributes:
+      label: Avant de commencer
+      options:
+        - label: L'essai a été fait sur GitHub Actions, une machine virtuelle ou un PC dédié aux tests.
+          required: true
+        - label: J'ai retiré mes informations personnelles (nom, numéros de série, chemins avec mon nom).
+          required: true
+  - type: dropdown
+    id: machine
+    attributes:
+      label: Type de machine
+      options: [GitHub Actions, Machine virtuelle, PC loué, PC dédié aux tests, Linux (essai rapide)]
+    validations:
+      required: true
+  - type: dropdown
+    id: vram
+    attributes:
+      label: VRAM utilisée
+      options: [Simulée par de la RAM, Vraie carte graphique]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version du code
+      description: Les 7 premiers caractères du commit
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Système
+      placeholder: Windows 11 25H2, build 26200
+    validations:
+      required: true
+  - type: input
+    id: carte
+    attributes:
+      label: Carte graphique, VRAM et version du pilote
+      placeholder: RTX 3060, 12 Go, pilote ... (ou « aucune »)
+  - type: input
+    id: memoire
+    attributes:
+      label: RAM et SSD
+      placeholder: 16 Go DDR4, SSD NVMe
+    validations:
+      required: true
+  - type: dropdown
+    id: resultat
+    attributes:
+      label: Résultat
+      options: [Tout a réussi, Un ou plusieurs tests en échec, Windows s'est figé, Écran bleu, Impossible à lancer]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Ce qui s'est passé
+      description: À quel moment, après quelle commande ? Combien d'essais, et combien de réussites ?
+    validations:
+      required: true
+  - type: textarea
+    id: journal
+    attributes:
+      label: Contenu de resultats.txt
+      render: text

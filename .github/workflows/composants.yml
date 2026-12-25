@@ -1,0 +1,34 @@
+name: Composants et signatures (VRAM simulee)
+on:
+  push:
+    branches-ignore: [resultats]
+    paths: ['verif/**', '.github/workflows/composants.yml']
+permissions:
+  contents: write
+jobs:
+  composants:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath`) do set VS=%%i
+          call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" x64
+          cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:disque.exe src\disque.c src\vram_simulee.c ws2_32.lib || exit /b 1
+          cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:outils.exe src\outils.c ws2_32.lib || exit /b 1
+      - name: Relever
+        shell: pwsh
+        run: ./verif/composants.ps1
+      - name: Ranger dans la branche resultats
+        if: always()
+        shell: pwsh
+        env:
+          JETON: ${{ github.token }}
+        run: |
+          git clone -q --branch resultats --depth 1 "https://x-access-token:$($env:JETON)@github.com/$($env:GITHUB_REPOSITORY)" g
+          New-Item -ItemType Directory -Force g/composants | Out-Null
+          Copy-Item resultats/composants.txt "g/composants/essai-$($env:GITHUB_RUN_NUMBER).txt"
+          git -C g config user.name 'tests-etape-a'; git -C g config user.email 'tests-etape-a@users.noreply.github.com'
+          git -C g add composants; git -C g commit -qm "Composants $($env:GITHUB_RUN_NUMBER)"; git -C g push -q origin resultats

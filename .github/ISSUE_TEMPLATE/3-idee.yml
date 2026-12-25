@@ -1,0 +1,10 @@
+name: Idée ou question
+description: Proposer une piste ou demander une explication
+title: "[Idée] "
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Votre idée ou votre question
+    validations:
+      required: true

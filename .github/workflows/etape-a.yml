@@ -1,0 +1,41 @@
+name: Etape A (VRAM simulee)
+on:
+  push:
+    branches-ignore: [resultats]
+    paths: ['src/**', 'tests/**', '.github/workflows/etape-a.yml']
+  workflow_dispatch:
+permissions:
+  contents: write   # pour ranger les resultats dans la branche "resultats"
+concurrency:
+  group: etape-a
+  cancel-in-progress: true
+jobs:
+  essai:
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [windows-2025]   # windows-11-arm n'a pas le client iSCSI de Windows
+        scenario: [normal]        # sans-doublure : Windows se fige (essais 1 et 2), inutile de le refaire
+        numero: [1, 2, 3, 4]        # un seul succes ne prouve rien : le blocage de l'essai 2 etait aleatoire
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath`) do set VS=%%i
+          if /i "%RUNNER_ARCH%"=="ARM64" (call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" arm64) else (call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" x64)
+          cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:disque.exe src\disque.c src\vram_simulee.c ws2_32.lib || exit /b 1
+          cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:outils.exe src\outils.c ws2_32.lib || exit /b 1
+      - name: Tests
+        shell: pwsh
+        env:
+          JETON: ${{ github.token }}
+        run: ./tests/etape-a.ps1 -Scenario ${{ matrix.scenario }} -Machine ${{ matrix.numero }}
+      - name: Garder les resultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-${{ matrix.machine }}-${{ matrix.scenario }}-${{ matrix.numero }}
+          path: resultats/

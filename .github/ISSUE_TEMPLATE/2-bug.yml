@@ -1,0 +1,19 @@
+name: Bug
+description: Signaler une erreur dans le code ou la documentation
+title: "[Bug] "
+body:
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Le problème
+      description: Ce que vous attendiez, et ce qui s'est passé
+    validations:
+      required: true
+  - type: textarea
+    id: refaire
+    attributes:
+      label: Comment le reproduire
+  - type: input
+    id: version
+    attributes:
+      label: Version du code et système
