@@ -1,0 +1,18 @@
+[pression] PLEIN 13117 Mo en 2 s
+  RAM libre 1096 / 16378 Mo ; memoire promise : reste 13472 sur 29381 Mo
+  pagefile \??\C:\pagefile.sys : 12107 Mo, utilise 452 Mo, pic 12102 Mo
+  pagefile \??\P:\pagefile.sys : 896 Mo, utilise 158 Mo, pic 895 Mo
+[pression] tour 1, 3701 Mo, pages fausses 0, t=5 s
+[pression] tour 3, 5803 Mo, pages fausses 0, t=10 s
+[pression] tour 5, 7521 Mo, pages fausses 0, t=15 s
+[pression] tour 7, 9827 Mo, pages fausses 0, t=20 s
+[pression] tour 9, 12017 Mo, pages fausses 0, t=25 s
+[pression] tour 12, 883 Mo, pages fausses 0, t=30 s
+[pression] tour 14, 2979 Mo, pages fausses 0, t=35 s
+[pression] tour 16, 4989 Mo, pages fausses 0, t=40 s
+[pression] tour 18, 7184 Mo, pages fausses 0, t=45 s
+[pression] tour 20, 9404 Mo, pages fausses 0, t=50 s
+[pression] tour 22, 11581 Mo, pages fausses 0, t=55 s
+[pression] tour 25, 477 Mo, pages fausses 0, t=60 s
+[pression] VITESSE 5653 Mo/s sur 26 tours, RAM pleine
+[pression] FIN tours=26 pages=3357952 fausses=0 DONNEES EXACTES
