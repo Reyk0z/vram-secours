@@ -55,8 +55,11 @@ static int erreur(const char *quoi, HRESULT r) {
 
 const char *vram_nom(void) { return g_nom; }
 
-/* Le pilote graphique travaille dans notre programme : il lui faut de la place qui ne parte jamais sur disque. */
-uint64_t vram_ram(uint64_t octets) { (void)octets; return 512ull << 20; }
+/* Le pilote graphique travaille dans notre programme : il lui faut de la place qui ne parte jamais sur disque.
+ * La carte logicielle, elle, garde toute la "VRAM" dans notre programme : il faut la compter aussi. */
+uint64_t vram_ram(uint64_t octets) {
+    return (512ull << 20) + (GetEnvironmentVariableA("VRAM_LOGICIELLE", NULL, 0) ? octets : 0);
+}
 
 static IDXGIAdapter1 *choisit(IDXGIFactory4 *f) {
     IDXGIAdapter1 *a = NULL, *mieux = NULL;

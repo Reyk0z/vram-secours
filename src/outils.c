@@ -128,8 +128,8 @@ static int attentes(int mo, int secondes) {
     t0 = (maintenant_ms() - t0) / 1000;
     qsort(d, (size_t)longues, sizeof *d, compare);
     printf("[attentes] ACCES=%.0f par seconde, dont %.0f par seconde a aller chercher (%.1f %%)\n", k / t0, longues / t0, 100.0 * longues / k);
-    if (longues) printf("[attentes] ATTENTE mediane=%.0f us, 99 %% sous %.0f us, pire %.0f us, soit %.0f %% du temps a attendre\n",
-                        d[longues / 2], d[longues * 99 / 100], d[longues - 1], total / 1e4 / t0);
+    if (longues) printf("[attentes] ATTENTE mediane=%.0f us ; 10 %% sous %.0f, 25 %% sous %.0f, 75 %% sous %.0f, 99 %% sous %.0f, pire %.0f us ; %.0f %% du temps a attendre\n",
+                        d[longues / 2], d[longues / 10], d[longues / 4], d[longues * 3 / 4], d[longues * 99 / 100], d[longues - 1], total / 1e4 / t0);
     printf("[attentes] FIN fausses=%llu %s\n", faux, faux ? "DONNEES FAUSSES" : "DONNEES EXACTES");
     return faux ? 1 : 0;
 }

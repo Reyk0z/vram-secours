@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        numero: [1, 2, 3]
+        numero: [1, 2, 3, 4, 5]
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
@@ -26,8 +26,25 @@ jobs:
           call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" x64
           cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:disque.exe src\disque.c src\vram_carte.cpp ws2_32.lib d3d12.lib dxgi.lib dxguid.lib || exit /b 1
           cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:outils.exe src\outils.c ws2_32.lib || exit /b 1
+      - name: Tests
+        shell: powershell
+        env:
+          JETON: ${{ github.token }}
+          NUMERO: ${{ matrix.numero }}
+        run: ./tests/etape-b.ps1
+  paquet:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath`) do set VS=%%i
+          call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" x64
+          cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:disque.exe src\disque.c src\vram_carte.cpp ws2_32.lib d3d12.lib dxgi.lib dxguid.lib || exit /b 1
+          cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:outils.exe src\outils.c ws2_32.lib || exit /b 1
       - name: Garder le programme pour le PC loue
-        if: matrix.numero == 1
         shell: pwsh
         run: |
           New-Item -ItemType Directory paquet | Out-Null
@@ -37,9 +54,16 @@ jobs:
           git init -q -b etape-b-programme; git config user.name 'tests-etape-b'; git config user.email 'tests-etape-b@users.noreply.github.com'; git config core.autocrlf false
           git add .; git commit -qm "Programme de l'essai ${{ github.run_number }}"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" etape-b-programme
-      - name: Tests
-        shell: powershell
-        env:
-          JETON: ${{ github.token }}
-          NUMERO: ${{ matrix.numero }}
-        run: ./tests/etape-b.ps1
+  lancement:            # comme sur le PC loue : une ligne collee dans PowerShell, sans carte graphique ici
+    needs: paquet
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - name: Coller la ligne
+        shell: cmd
+        run: |
+          timeout /t 5 >nul 2>&1
+          set GITHUB_ACTIONS=
+          (echo LOUE& echo.) | powershell -NoProfile -Command "irm https://raw.githubusercontent.com/Reyk0z/vram-secours/etape-b-programme/etape-b.ps1 | iex"
+          echo ----- Bureau
+          type "%USERPROFILE%\Desktop\resultats.txt"

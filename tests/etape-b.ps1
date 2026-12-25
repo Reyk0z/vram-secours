@@ -79,6 +79,16 @@ function Refus {
     if ((Read-Host 'Tape LOUE pour continuer') -ne 'LOUE') { return 'annule, rien n''a ete modifie.' }
 }
 
+# Attend la fin d'un programme en donnant signe de vie : la derniere ligne lue dit quand Windows s'est fige.
+function Suit($p, $fichier, $s) {
+    $t = Get-Date
+    while (-not $p.WaitForExit(15000)) {
+        $e = Commande 'etat'
+        $ici = if ($e -match 'mo_lus') { 'lus {0} Mo, ecrits {1} Mo, en attente {2}, retards {3}' -f (Chiffre $e 'mo_lus'), (Chiffre $e 'mo_ecrits'), (Chiffre $e 'en_attente_ssd'), (Chiffre $e 'retards_carte') } else { '' }
+        Write-Host ('{0:HH:mm:ss}    ... en cours, {1:N0} s. {2} {3}' -f (Get-Date), ((Get-Date) - $t).TotalSeconds, @(Get-Content $fichier -Tail 1 -ErrorAction SilentlyContinue)[0], $ici)
+        if (((Get-Date) - $t).TotalSeconds -gt $s) { return }
+    }
+}
 # RAM libre + depassement, recalcule a chaque fois : la RAM est toujours vraiment pleine.
 function Charge {
     $m = Get-CimInstance Win32_OperatingSystem
@@ -93,7 +103,8 @@ function Mesure($nom, $texte) {
     $a = Commande 'etat'
     $p = Start-Process $outils -ArgumentList 'attentes', $charge, $duree -PassThru -WindowStyle Hidden -RedirectStandardOutput "$sortie\$nom.txt" -RedirectStandardError "$sortie\$nom-erreurs.txt"
     $null = $p.Handle
-    if (-not $p.WaitForExit(600000)) { Bilan $texte $false 'pas fini en 10 min'; Note (Get-Content "$sortie\$nom.txt" -Tail 3); return $null }
+    Suit $p "$sortie\$nom.txt" 600
+    if (-not $p.HasExited) { Bilan $texte $false 'pas fini en 10 min'; Note (Get-Content "$sortie\$nom.txt" -Tail 3); return $null }
     $b = Commande 'etat'
     $fin = @(Get-Content "$sortie\$nom.txt") -match 'ACCES|ATTENTE|ECHEC'
     Note "--- $texte ($charge Mo)"
@@ -185,7 +196,12 @@ function Essai {
     Note '--- Pannes : le programme est tue 3 fois pendant que la RAM est pleine'
     $pp = Start-Process $outils -ArgumentList 'pression', (Charge), 150 -PassThru -WindowStyle Hidden -RedirectStandardOutput "$sortie\pannes.txt" -RedirectStandardError "$sortie\pannes-erreurs.txt"
     $null = $pp.Handle
-    if (-not (Attends "$sortie\pannes.txt" 'PLEIN|ECHEC' 300)) { Bilan '5. Pannes' $false 'remplissage non termine'; return }
+    $plein = $false
+    for ($i = 0; $i -lt 40 -and -not $plein; $i++) {
+        $plein = Attends "$sortie\pannes.txt" 'PLEIN|ECHEC' 10
+        Write-Host ('{0:HH:mm:ss}    ... remplissage : {1}' -f (Get-Date), (Commande 'etat'))
+    }
+    if (-not $plein) { Bilan '5. Pannes' $false 'remplissage non termine en 400 s'; return }
     foreach ($n in 1..3) {
         $t = Get-Date
         Stop-Process -Id $sert -Force
@@ -199,7 +215,8 @@ function Essai {
         if ($n -lt 3) { $m = $n + 1; $suivant = Lance "doublure$m" '--doublure'; if (-not (Attends "$sortie\doublure$m.txt" 'doublure prete' 90)) { Bilan "Doublure $m prete" $false '' }; Start-Sleep 3 }
         Garde
     }
-    if (-not $pp.WaitForExit(600000)) { Bilan '5. Exactitude' $false 'la charge ne finit pas'; return }
+    Suit $pp "$sortie\pannes.txt" 600
+    if (-not $pp.HasExited) { Bilan '5. Exactitude' $false 'la charge ne finit pas'; return }
     $fin = Get-Content "$sortie\pannes.txt" -Tail 1; Note $fin
     Bilan '5. Exactitude de toutes les pages apres les pannes' ($pp.ExitCode -eq 0 -and $fin -match 'DONNEES EXACTES') ''
     Note (& $outils memoire)

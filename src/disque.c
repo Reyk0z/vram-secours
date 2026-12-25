@@ -15,6 +15,9 @@
  * Prototype. */
 #include "partage.h"
 #include "vram.h"
+#ifdef _WIN32
+#include <psapi.h>
+#endif
 
 #define IQN "iqn.2026-12.local.vram-secours:disque0"
 #define SECTEUR 512u
@@ -57,6 +60,41 @@ static void *alloue_verrouille(size_t n) {
     memset(p, 0, n);
 #endif
     return p;
+}
+
+/* Garde en RAM tout ce que ce programme a deja modifie (piles, tas, donnees du pilote graphique).
+ * Si Windows rangeait une de ces pages dans NOTRE pagefile, il nous attendrait pour nous reveiller :
+ * tout se fige (vu a l'etape B, essai 2). Le code, lui, se relit sur C: et ne craint rien. */
+static uint64_t g_verrouille;
+static void garde_en_ram(void) {
+#ifdef _WIN32
+    enum { LOT = 512 };
+    static PSAPI_WORKING_SET_EX_INFORMATION w[LOT];
+    MEMORY_BASIC_INFORMATION m;
+    uint8_t *p = NULL;
+    uint64_t total = 0, refus = 0;
+    while (VirtualQuery(p, &m, sizeof m) == sizeof m) {
+        uint8_t *b = m.BaseAddress;
+        size_t pages = m.RegionSize / BLOC, i, j, k;
+        DWORD droits = m.Protect & 0xff;
+        int utile = m.State == MEM_COMMIT && !(m.Protect & PAGE_GUARD) && m.RegionSize <= ((SIZE_T)64 << 20) && m.Type != MEM_MAPPED &&
+                    (droits == PAGE_READWRITE || droits == PAGE_WRITECOPY || droits == PAGE_EXECUTE_READWRITE || droits == PAGE_EXECUTE_WRITECOPY ||
+                     (droits == PAGE_READONLY && m.Type == MEM_PRIVATE));
+        for (i = 0; utile && i < pages; i += LOT) {
+            size_t n = pages - i < LOT ? pages - i : LOT;
+            for (j = 0; j < n; j++) w[j].VirtualAddress = b + (i + j) * BLOC;
+            if (!K32QueryWorkingSetEx(GetCurrentProcess(), w, (DWORD)(n * sizeof *w))) break;
+            for (j = 0; j < n; j = k) {
+                for (k = j; k < n && w[k].VirtualAttributes.Valid; k++) { }
+                if (k == j) { k++; continue; }
+                if (VirtualLock(b + (i + j) * BLOC, (k - j) * BLOC)) total += k - j; else refus += k - j;
+            }
+        }
+        p = b + m.RegionSize;
+    }
+    g_verrouille = total / 256;
+    if (refus) printf("[disque] %llu Ko non verrouilles (%lu)\n", (unsigned long long)refus * 4, GetLastError());
+#endif
 }
 
 /* ----------------------------------------------------------------- stockage */
@@ -276,7 +314,8 @@ static THREAD_FN remplisseur(void *a) {
             if (i < n && g_vram_active) blocs_lit(b, g_reprise, n);
             verrou_rend(&g_verrou);
         }
-        if (g_vram_active && vu == g_vram_tenue) { printf("[disque] VRAM complete\n"); fflush(stdout); }
+        garde_en_ram();         /* le pilote graphique vient de beaucoup servir : ses pages utiles sont la */
+        if (g_vram_active && vu == g_vram_tenue) { printf("[disque] VRAM complete, %llu Mo gardes en RAM\n", (unsigned long long)g_verrouille); fflush(stdout); }
     }
     THREAD_FIN;
 }
@@ -768,12 +807,12 @@ static THREAD_FN commandes(void *a) {
             snprintf(r, sizeof r, "arret\n");
         } else {
             snprintf(r, sizeof r,
-                "vram=%s active=%d lectures=%llu ecritures=%llu blocs_depuis_vram=%llu blocs_depuis_ssd=%llu mo_lus=%llu mo_ecrits=%llu connexions=%llu erreurs=%llu en_attente_ssd=%llu journal_max=%llu journal_plein=%llu retards_carte=%llu pire_lecture_ms=%.1f\n",
+                "vram=%s active=%d lectures=%llu ecritures=%llu blocs_depuis_vram=%llu blocs_depuis_ssd=%llu mo_lus=%llu mo_ecrits=%llu connexions=%llu erreurs=%llu en_attente_ssd=%llu journal_max=%llu journal_plein=%llu retards_carte=%llu pire_lecture_ms=%.1f garde_en_ram_mo=%llu\n",
                 vram_nom(), g_vram_active, (unsigned long long)g_stat.lectures, (unsigned long long)g_stat.ecritures,
                 (unsigned long long)g_stat.blocs_vram, (unsigned long long)g_stat.blocs_ssd,
                 (unsigned long long)(g_stat.octets_lus >> 20), (unsigned long long)(g_stat.octets_ecrits >> 20),
                 (unsigned long long)g_stat.connexions, (unsigned long long)g_stat.erreurs,
-                (unsigned long long)(g_j->tete - g_j->queue), (unsigned long long)g_stat.journal_max, (unsigned long long)g_stat.attentes, (unsigned long long)g_stat.retards, g_stat.pire_lecture);
+                (unsigned long long)(g_j->tete - g_j->queue), (unsigned long long)g_stat.journal_max, (unsigned long long)g_stat.attentes, (unsigned long long)g_stat.retards, g_stat.pire_lecture, (unsigned long long)g_verrouille);
         }
         verrou_rend(&g_verrou);
         envoie(s, r, (uint32_t)strlen(r));
@@ -829,7 +868,12 @@ static void suit_vram(void) {
     if (g_vram_tenue && (!g_j->vram_ouverte || g_vram_tenue != g_j->vram_numero)) { vram_libere(); g_vram_tenue = 0; }
     if (!g_vram_tenue && g_j->vram_ouverte) {
         uint32_t n = g_j->vram_numero;
-        if (!vram_reserve(g_vram_octets, g_port, 0, n)) g_vram_tenue = n;
+        if (!vram_reserve(g_vram_octets, g_port, 0, n)) {
+            uint32_t i;
+            g_vram_tenue = n;
+            for (i = 0; i < 200; i++) vram_lit((uint64_t)(i % (g_places < 64 ? 1 : g_places / 64)) * 64 * BLOC, g_reprise, BLOC);   /* s'echauffe */
+        }
+        garde_en_ram();
     }
 }
 
