@@ -51,3 +51,6 @@
 10:54:35 [REUSSI] Charge sans-carte : pages exactes - code 0
 10:54:35 VRAM reprise en 35 ms
 10:54:35 [MESURE]  Vitesse de la charge : 83 Mo/s avec la carte, 5320 Mo/s avec le SSD seul, soit x0.02
+10:54:41 --- Pannes : le programme est tue 3 fois pendant que la RAM est pleine
+10:55:19 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=6395 ecritures=605 blocs_depuis_vram=83364 blocs_depuis_ssd=50 mo_lus=325 mo_ecrits=16 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=2115 journal_plein=0 retards_carte=5 pire_lecture_ms=101.0
+10:55:19 [REUSSI] 5. Programme tue, 1 sur 3 - reprise en 1.8 s, VRAM retrouvee intacte par la doublure : True
