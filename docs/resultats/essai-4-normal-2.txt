@@ -1,0 +1,62 @@
+08:53:30 === ETAPE A, scenario normal - GITHUB ACTIONS - VRAM SIMULEE PAR DE LA RAM ===
+08:53:30 Machine : Microsoft Windows Server 2025 Datacenter, build 10.0.26100, AMD64, 2 coeurs
+08:53:30   RAM libre 5759 / 8186 Mo ; memoire promise : reste 7850 sur 10106 Mo
+08:53:30   pagefile \??\D:\pagefile.sys : 1920 Mo, utilise 0 Mo, pic 0 Mo
+08:53:54 Windows voit : VRAMSEC DISQUE SECOURS, 1152 Mo, disque 2
+08:53:59 ecrit 300 Mo en 2.0 s
+08:53:59 relu 300 Mo en 0.3 s, blocs faux : 0
+08:53:59 [REUSSI] Test 1 disque : ecrire, relire, verifier - 300 Mo
+08:54:00 Trajet complet, VRAM simulee : lecture 4 Ko : mediane 83 us, 99 % sous 144 us, pire 28754 us (5000 lectures)
+08:54:00 VRAM liberee en 180.6 ms
+08:54:01 Trajet complet, SSD seul     : lecture 4 Ko : mediane 257 us, 99 % sous 585 us, pire 11657 us (5000 lectures)
+08:54:02 VRAM reprise en 905 ms
+08:54:11 SSD de la machine, direct    : lecture 4 Ko : mediane 143 us, 99 % sous 323 us, pire 3945 us (5000 lectures)
+08:54:13 [REUSSI] Doublure prete - 
+08:54:13 NtCreatePagingFile : 0x00000000 ACCEPTE
+08:54:13   RAM libre 4480 / 8186 Mo ; memoire promise : reste 7306 sur 11130 Mo
+08:54:13   pagefile \??\D:\pagefile.sys : 1920 Mo, utilise 242 Mo, pic 242 Mo
+08:54:13   pagefile \??\P:\pagefile.sys : 1024 Mo, utilise 0 Mo, pic 0 Mo
+08:54:13 [REUSSI] Test 2 pagefile de 1 Go ajoute, celui d'origine garde - voir la liste
+08:54:13 Remplissage de 5380 Mo, soit 900 Mo de plus que la RAM libre. Avant : vram=SIMULEE (RAM) active=1 lectures=15091 ecritures=5631 blocs_depuis_vram=82234 blocs_depuis_ssd=594824 mo_lus=339 mo_ecrits=315 connexions=2 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=2417 pire_lecture_ms=11.5
+08:54:27   remplissage : vram=SIMULEE (RAM) active=1 lectures=16010 ecritures=16929 blocs_depuis_vram=84077 blocs_depuis_ssd=594824 mo_lus=346 mo_ecrits=1019 connexions=2 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=8624 pire_lecture_ms=11.5
+08:54:47   RAM libre 439 / 8186 Mo ; memoire promise : reste 1949 sur 11130 Mo
+08:54:47   pagefile \??\D:\pagefile.sys : 1920 Mo, utilise 1198 Mo, pic 1819 Mo
+08:54:47   pagefile \??\P:\pagefile.sys : 1024 Mo, utilise 316 Mo, pic 701 Mo
+08:54:47 vram=SIMULEE (RAM) active=1 lectures=26000 ecritures=24539 blocs_depuis_vram=234280 blocs_depuis_ssd=594824 mo_lus=933 mo_ecrits=1485 connexions=2 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=10580 pire_lecture_ms=11.5
+08:54:48 [REUSSI] RAM pleine, notre pagefile est vraiment utilise - pic 701 Mo, Windows repond
+08:54:48 VRAM liberee en 50.4 ms
+08:55:03 vram=SIMULEE (RAM) active=0 lectures=29589 ecritures=24587 blocs_depuis_vram=235672 blocs_depuis_ssd=647446 mo_lus=1144 mo_ecrits=1488 connexions=2 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=10580 pire_lecture_ms=11.5
+08:55:18 vram=SIMULEE (RAM) active=0 lectures=29690 ecritures=24587 blocs_depuis_vram=235672 blocs_depuis_ssd=647724 mo_lus=1145 mo_ecrits=1488 connexions=2 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=10580 pire_lecture_ms=11.5
+08:55:33 vram=SIMULEE (RAM) active=0 lectures=29723 ecritures=24587 blocs_depuis_vram=235672 blocs_depuis_ssd=647795 mo_lus=1145 mo_ecrits=1488 connexions=2 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=10580 pire_lecture_ms=11.5
+08:55:48 vram=SIMULEE (RAM) active=0 lectures=29732 ecritures=24587 blocs_depuis_vram=235672 blocs_depuis_ssd=647823 mo_lus=1146 mo_ecrits=1488 connexions=2 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=10580 pire_lecture_ms=11.5
+08:55:48 [REUSSI] VRAM rendue pendant l'usage - le pagefile continue sur le SSD ; exactitude verifiee en fin de test
+08:56:21 VRAM reprise en 2339 ms
+08:56:38 vram=SIMULEE (RAM) active=1 lectures=32408 ecritures=40303 blocs_depuis_vram=269933 blocs_depuis_ssd=941931 mo_lus=1280 mo_ecrits=2461 connexions=2 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=20860 pire_lecture_ms=939.9
+08:56:39 [REUSSI] VRAM reprise avec la RAM pleine - VRAM reprise en 2339 ms
+08:56:39 vram=SIMULEE (RAM) active=1 lectures=32482 ecritures=40303 blocs_depuis_vram=270579 blocs_depuis_ssd=941931 mo_lus=1282 mo_ecrits=2461 connexions=2 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=20860 pire_lecture_ms=939.9
+08:56:56 vram=SIMULEE (RAM) active=1 lectures=4999 ecritures=9399 blocs_depuis_vram=71433 blocs_depuis_ssd=0 mo_lus=279 mo_ecrits=579 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=4602 pire_lecture_ms=0.1
+08:56:56 [REUSSI] Test 4a arret force avec doublure, 1 sur 3 - reprise en 0.9 s, Windows et le programme gourmand continuent
+08:57:10 vram=SIMULEE (RAM) active=1 lectures=3520 ecritures=1676 blocs_depuis_vram=52897 blocs_depuis_ssd=0 mo_lus=206 mo_ecrits=101 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=16371 journal_plein=120 pire_lecture_ms=0.0
+08:57:11 [REUSSI] Test 4a arret force avec doublure, 2 sur 3 - reprise en 0.0 s, Windows et le programme gourmand continuent
+08:57:28 vram=SIMULEE (RAM) active=1 lectures=2879 ecritures=9486 blocs_depuis_vram=39914 blocs_depuis_ssd=0 mo_lus=155 mo_ecrits=588 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=16384 journal_plein=5716 pire_lecture_ms=0.1
+08:57:28 [REUSSI] Test 4a arret force avec doublure, 3 sur 3 - reprise en 0.5 s, Windows et le programme gourmand continuent
+08:58:43 [pression] FIN tours=35 pages=1377280 fausses=0 DONNEES EXACTES
+08:58:43 [REUSSI] Exactitude de toutes les pages apres tout cela - code 0
+08:58:43   RAM libre 5084 / 8186 Mo ; memoire promise : reste 9972 sur 13725 Mo
+08:58:43   pagefile \??\D:\pagefile.sys : 4514 Mo, utilise 594 Mo, pic 4514 Mo
+08:58:43   pagefile \??\P:\pagefile.sys : 1024 Mo, utilise 44 Mo, pic 850 Mo
+08:58:44 Suppression du pagefile : The process cannot access the file 'P:\pagefile.sys' because it is being used by another process.
+08:58:45 Deconnexion du disque : The session cannot be logged out since a device on that session is currently being used. 
+08:58:45 [MESURE]  Test 3 retrait sans redemarrer : fichier supprime = False, disque deconnecte = False
+08:58:45   RAM libre 5019 / 8186 Mo ; memoire promise : reste 9964 sur 13725 Mo
+08:58:45   pagefile \??\D:\pagefile.sys : 4514 Mo, utilise 578 Mo, pic 4514 Mo
+08:58:45   pagefile \??\P:\pagefile.sys : 1024 Mo, utilise 42 Mo, pic 850 Mo
+08:58:45 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+08:58:45 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+08:58:45 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+08:58:45 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+08:58:45 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+08:58:45 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+08:58:45 evenement Microsoft-Windows-Ntfs 98 : Volume P: (\Device\HarddiskVolume6) is healthy.  No action is needed.
+08:58:45 evenement iScsiPrt 67 : If Digest support selected for iSCSI Session, Will use Processor support for Digest computation.
+08:59:15 === FIN : 0 echec(s), Windows repond toujours ===

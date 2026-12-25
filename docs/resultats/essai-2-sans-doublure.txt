@@ -1,0 +1,25 @@
+08:23:13 === ETAPE A, scenario sans-doublure - GITHUB ACTIONS - VRAM SIMULEE PAR DE LA RAM ===
+08:23:13 Machine : Microsoft Windows Server 2025 Datacenter, build 10.0.26100, AMD64, 2 coeurs
+08:23:13   RAM libre 5710 / 8186 Mo ; memoire promise : reste 7793 sur 10106 Mo
+08:23:13   pagefile \??\C:\pagefile.sys : 1920 Mo, utilise 0 Mo, pic 0 Mo
+08:23:48 Windows voit : VRAMSEC DISQUE SECOURS, 1536 Mo, disque 2
+08:24:01 ecrit 300 Mo en 9.8 s
+08:24:01 relu 300 Mo en 0.2 s, blocs faux : 0
+08:24:01 [REUSSI] Test 1 disque : ecrire, relire, verifier - 300 Mo
+08:24:02 Trajet complet, VRAM simulee : lecture 4 Ko : mediane 38 us, 99 % sous 73 us, pire 253 us (5000 lectures)
+08:24:02 VRAM liberee en 76.9 ms
+08:24:03 Trajet complet, SSD seul     : lecture 4 Ko : mediane 225 us, 99 % sous 357 us, pire 3989 us (5000 lectures)
+08:24:03 VRAM reprise
+08:24:07 SSD de la machine, direct    : lecture 4 Ko : mediane 167 us, 99 % sous 5653 us, pire 13689 us (5000 lectures)
+08:24:07 NtCreatePagingFile : 0x00000000 ACCEPTE
+08:24:07   RAM libre 4581 / 8186 Mo ; memoire promise : reste 7488 sur 11130 Mo
+08:24:07   pagefile \??\C:\pagefile.sys : 1920 Mo, utilise 187 Mo, pic 187 Mo
+08:24:07   pagefile \??\P:\pagefile.sys : 1024 Mo, utilise 0 Mo, pic 0 Mo
+08:24:07 [REUSSI] Test 2 pagefile de 1 Go ajoute, celui d'origine garde - voir la liste
+08:24:07 Remplissage de 5481 Mo, soit 900 Mo de plus que la RAM libre. Avant : vram=SIMULEE (RAM) active=1 lectures=15115 ecritures=5513 blocs_depuis_vram=82092 blocs_depuis_ssd=5107 mo_lus=339 mo_ecrits=314 connexions=2 erreurs=0
+08:25:43   RAM libre 4404 / 8186 Mo ; memoire promise : reste 4689 sur 13905 Mo
+08:25:44   pagefile \??\C:\pagefile.sys : 4694 Mo, utilise 4307 Mo, pic 4307 Mo
+08:25:44   pagefile \??\P:\pagefile.sys : 1024 Mo, utilise 1023 Mo, pic 1023 Mo
+08:25:44 vram=SIMULEE (RAM) active=1 lectures=15355 ecritures=32079 blocs_depuis_vram=82858 blocs_depuis_ssd=5107 mo_lus=342 mo_ecrits=1883 connexions=2 erreurs=0
+08:25:45 [REUSSI] RAM pleine, notre pagefile est vraiment utilise - pic 1023 Mo, Windows repond
+08:25:45 --- Test 4b : arret force SANS doublure. Un ecran bleu est possible. Derniere ligne lue = dernier signe de vie.

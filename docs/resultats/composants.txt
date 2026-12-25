@@ -1,0 +1,87 @@
+=== COMPOSANTS - GITHUB ACTIONS - Microsoft Windows Server 2025 Datacenter 10.0.26100 - VRAM SIMULEE ===
+Au depart : iScsiPrt = Stopped ; MSiSCSI = Stopped
+--- 1. Pilotes charges en plus une fois P: cree
+  iScsiPrt (iScsiPort Driver)
+    fichier C:\Windows\system32\drivers\msiscsi.sys | Microsoft iSCSI Initiator Driver | Microsoft Corporation 10.0.26100.34029
+    signature Valid | type Catalog | fichier de Windows : True
+    signe par CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+    certifie par CN=Microsoft Windows Production PCA 2026 RSA2048-SHA256, O=Microsoft Corporation, C=US
+--- 2. Pilotes qui portent le disque P:
+  SCSI\DISK&VEN_VRAMSEC&PROD_DISQUE_SECOURS\1&1C121344&0&000000
+    DeviceDesc : Disk drive
+    Service : disk
+    DriverProvider : Microsoft
+    DriverInfPath : disk.inf
+    Stack : \Driver\partmgr > \Driver\disk > \Driver\iScsiPrt
+  ROOT\ISCSIPRT\0000
+    DeviceDesc : Microsoft iSCSI Initiator
+    Service : iScsiPrt
+    DriverProvider : Microsoft
+    DriverInfPath : iscsi.inf
+    Stack : \Driver\iScsiPrt > \Driver\PnpManager
+  pilote iSCSI et service iSCSI :
+    fichier C:\Windows\System32\drivers\msiscsi.sys | Microsoft iSCSI Initiator Driver | Microsoft Corporation 10.0.26100.34029
+    signature Valid | type Catalog | fichier de Windows : True
+    signe par CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+    certifie par CN=Microsoft Windows Production PCA 2026 RSA2048-SHA256, O=Microsoft Corporation, C=US
+    fichier C:\Windows\System32\iscsiexe.dll | iSCSI Discovery service | Microsoft Corporation 10.0.26100.1
+    signature Valid | type Catalog | fichier de Windows : True
+    signe par CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+    certifie par CN=Microsoft Windows Production PCA 2026 RSA2048-SHA256, O=Microsoft Corporation, C=US
+  notre programme (pour comparaison) :
+    signature de disque.exe : NotSigned
+--- 3. VRAM active, sans pagefile
+  programme disque.exe (pid 564) : 1,257 Mo de RAM occupee, dont partages entre les deux programmes
+  programme disque.exe (pid 5080) : 1,256 Mo de RAM occupee, dont partages entre les deux programmes
+  programmes disque.exe actifs : 2
+  service MSiSCSI : Running
+  sessions iSCSI : 1 ; portails : 1
+  disque VRAMSEC present : True ; lettre P: True
+  ports ecoutes : 127.0.0.1:3261, 127.0.0.1:3260
+  RAM libre 4259 / 8186 Mo ; memoire promise : reste 6223 sur 10106 Mo
+  pagefile \??\C:\pagefile.sys : 1920 Mo, utilise 109 Mo, pic 110 Mo
+  pilotes charges en plus par rapport au depart : iScsiPrt
+  VRAM liberee en 34.6 ms
+--- 4. VRAM rendue, sans pagefile
+  programme disque.exe (pid 564) : 105 Mo de RAM occupee, dont partages entre les deux programmes
+  programme disque.exe (pid 5080) : 104 Mo de RAM occupee, dont partages entre les deux programmes
+  programmes disque.exe actifs : 2
+  service MSiSCSI : Running
+  sessions iSCSI : 1 ; portails : 1
+  disque VRAMSEC present : True ; lettre P: True
+  ports ecoutes : 127.0.0.1:3261, 127.0.0.1:3260
+  RAM libre 5414 / 8186 Mo ; memoire promise : reste 7379 sur 10106 Mo
+  pagefile \??\C:\pagefile.sys : 1920 Mo, utilise 109 Mo, pic 110 Mo
+  pilotes charges en plus par rapport au depart : iScsiPrt
+--- 5. Tout retirer, SANS pagefile
+  deconnexion du disque : reussie
+  service MSiSCSI : arrete
+--- 6. Apres le retrait
+  programmes disque.exe actifs : 0
+  service MSiSCSI : Stopped
+  sessions iSCSI : 0 ; portails : 0
+  disque VRAMSEC present : False ; lettre P: False
+  ports ecoutes : 
+  RAM libre 5576 / 8186 Mo ; memoire promise : reste 7549 sur 10106 Mo
+  pagefile \??\C:\pagefile.sys : 1920 Mo, utilise 109 Mo, pic 110 Mo
+  pilotes charges en plus par rapport au depart : iScsiPrt
+--- 7. Recree, puis pagefile de 512 Mo ajoute
+NtCreatePagingFile : 0x00000000 ACCEPTE
+  VRAM liberee en 21.5 ms
+--- 8. VRAM rendue, AVEC pagefile
+  programme disque.exe (pid 2068) : 104 Mo de RAM occupee, dont partages entre les deux programmes
+  programme disque.exe (pid 4664) : 104 Mo de RAM occupee, dont partages entre les deux programmes
+  programmes disque.exe actifs : 2
+  service MSiSCSI : Running
+  sessions iSCSI : 1 ; portails : 1
+  disque VRAMSEC present : True ; lettre P: True
+  ports ecoutes : 127.0.0.1:3261, 127.0.0.1:3260
+  RAM libre 5592 / 8186 Mo ; memoire promise : reste 7902 sur 10618 Mo
+  pagefile \??\C:\pagefile.sys : 1920 Mo, utilise 244 Mo, pic 245 Mo
+  pagefile \??\P:\pagefile.sys : 512 Mo, utilise 0 Mo, pic 0 Mo
+  pilotes charges en plus par rapport au depart : iScsiPrt
+--- 9. Tout retirer, AVEC pagefile
+  deconnexion du disque : REFUSEE - The session cannot be logged out since a device on that session is currently being used. 
+  reglage permanent du pagefile dans le registre : D:\pagefile.sys 0 0
+  connexions iSCSI permanentes : 0 ; demarrage du service MSiSCSI : Manual
+=== FIN ===
