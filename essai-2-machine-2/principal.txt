@@ -1,0 +1,7 @@
+[disque] preparation du fichier sur le SSD, Mo : 1152
+[carte] LOGICIELLE (WARP, donc de la RAM) ; Windows nous en accorde 7523 Mo, deja pris 0 Mo
+[disque] a l'ecoute, port 3260
+[disque] VRAM complete
+[disque] Windows est connecte au disque, session 1
+[carte] LOGICIELLE (WARP, donc de la RAM) ; Windows nous en accorde 7523 Mo, deja pris 0 Mo
+[disque] VRAM complete
