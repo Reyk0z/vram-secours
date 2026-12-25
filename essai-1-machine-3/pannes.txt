@@ -14,3 +14,7 @@
 [pression] tour 0, 191 Mo, pages fausses 0, t=22 s
 [pression] tour 0, 2110 Mo, pages fausses 0, t=27 s
 [pression] tour 0, 5804 Mo, pages fausses 0, t=32 s
+[pression] tour 1, 5678 Mo, pages fausses 0, t=37 s
+[pression] tour 2, 6124 Mo, pages fausses 0, t=42 s
+[pression] tour 3, 7142 Mo, pages fausses 0, t=47 s
+[pression] tour 4, 7236 Mo, pages fausses 0, t=52 s
