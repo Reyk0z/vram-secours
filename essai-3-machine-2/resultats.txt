@@ -27,3 +27,12 @@
 12:48:13 [attentes] ATTENTE mediane=8784 us ; 10 % sous 4243, 25 % sous 8033, 75 % sous 10768, 99 % sous 35590, pire 66904 us ; 99 % du temps a attendre
 12:48:13 [attentes] FIN fausses=0 DONNEES EXACTES
 12:48:13 [REUSSI] Windows tout seul, sans nous : pages exactes - code 0
+12:48:42 ecrit 300 Mo en 1.7 s
+12:48:42 relu 300 Mo en 0.4 s, blocs faux : 0
+12:48:42 [REUSSI] 2. Disque P: : ecrire, relire, verifier - 300 Mo
+12:48:43 Trajet complet, depuis la carte : lecture 4 Ko : mediane 73 us, 99 % sous 121 us, pire 13672 us (5000 lectures)
+12:48:43 VRAM liberee en 159.0 ms
+12:48:44 Trajet complet, depuis le SSD   : lecture 4 Ko : mediane 176 us, 99 % sous 326 us, pire 2837 us (5000 lectures)
+12:48:44 VRAM reprise en 6 ms
+12:48:50 Disque C: direct, sans nous     : lecture 4 Ko : mediane 145 us, 99 % sous 292 us, pire 3655 us (5000 lectures)
+12:48:52 Disque D: direct, sans nous     : lecture 4 Ko : mediane 80 us, 99 % sous 112 us, pire 381 us (5000 lectures)
