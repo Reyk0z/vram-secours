@@ -169,3 +169,16 @@ pas l'iSCSI : favorable, mais pas une preuve.
 - Projet présenté sur LinkedIn, avec le schéma `docs/images/vram-secours.png`.
 - État annoncé : fonctionne en simulation (4 machines sur 4), jamais essayé sur une vraie carte graphique.
 - Post LinkedIn retiré le jour même. Le dépôt reste public.
+
+## 2026-12-25 - Étape B, préparation (GitHub Actions, carte logicielle : la « VRAM » est de la RAM)
+Aucun essai sur une vraie carte graphique. Aucun PC loué utilisé pour ces essais.
+- Nouveau : accès à la carte graphique par Direct3D 12, dans un programme séparé du disque. Pas de pilote à ajouter.
+- Carte seule (écrire, relire, vérifier 1152 Mo) : réussie sur les 5 machines de l'essai 5.
+- RAM pleine, sans panne : aucune page fausse relevée.
+- Réserver la VRAM consomme autant de mémoire promise (environ 1150 Mo pour 1152). À vérifier sur une vraie carte.
+- **Programme tué, RAM pleine : ÉCHEC.** Essai 5 : 1 machine sur 5 va au bout, les 4 autres ne répondent plus.
+  Même arrêt aux essais 2 (2 machines sur 3) et 3 (4 sur 5).
+- Deux corrections essayées (pages gardées en RAM, carte dans un programme à part) : elles n'ont pas suffi.
+- Piste : les machines figées sont celles dont le disque était très lent à ce moment-là. Cause non prouvée.
+- Vitesse : aucune conclusion. Le disque de ces machines ralentit en cours de route.
+- Décision : **NO GO pour un PC personnel et pour une location** tant que ce défaut n'est pas corrigé.
