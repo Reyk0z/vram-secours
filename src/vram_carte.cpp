@@ -210,6 +210,9 @@ int vram_ouvrier(uint64_t octets, int port, uint32_t numero) {
     HANDLE ed, ef, maitre = NULL;
     DWORD qui = 0;
     double orphelin = 0;
+    /* De la place garantie en RAM. La carte logicielle garde en plus toute la "VRAM" chez elle. */
+    SIZE_T min = ((SIZE_T)256 << 20) + (GetEnvironmentVariableA("VRAM_LOGICIELLE", NULL, 0) ? (SIZE_T)octets : 0);
+    SetProcessWorkingSetSizeEx(GetCurrentProcess(), min, min + ((SIZE_T)512 << 20), QUOTA_LIMITS_HARDWS_MIN_ENABLE | QUOTA_LIMITS_HARDWS_MAX_DISABLE);
     noms(nz, nd, nf, port, numero);
     if (zone_ouvre(&z, nz, DONNEES + ETAGE, 0)) return 2;
     ed = OpenEventA(SYNCHRONIZE | EVENT_MODIFY_STATE, FALSE, nd);
