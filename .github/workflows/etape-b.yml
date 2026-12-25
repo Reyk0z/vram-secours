@@ -1,0 +1,45 @@
+name: Etape B (carte logicielle)
+on:
+  push:
+    branches: [etape-b]
+    paths: ['src/**', 'tests/etape-b.ps1', '.github/workflows/etape-b.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: etape-b
+  cancel-in-progress: true
+jobs:
+  essai:
+    strategy:
+      fail-fast: false
+      matrix:
+        numero: [1, 2, 3]
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath`) do set VS=%%i
+          call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" x64
+          cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:disque.exe src\disque.c src\vram_carte.cpp ws2_32.lib d3d12.lib dxgi.lib dxguid.lib || exit /b 1
+          cl /nologo /O2 /W3 /D_CRT_SECURE_NO_WARNINGS /Fe:outils.exe src\outils.c ws2_32.lib || exit /b 1
+      - name: Garder le programme pour le PC loue
+        if: matrix.numero == 1
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory paquet | Out-Null
+          Copy-Item disque.exe, outils.exe, tests/etape-b.ps1 paquet
+          Get-ChildItem paquet | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_).Hash, $_.Name } | Set-Content paquet/SHA256.txt
+          Set-Location paquet
+          git init -q -b etape-b-programme; git config user.name 'tests-etape-b'; git config user.email 'tests-etape-b@users.noreply.github.com'; git config core.autocrlf false
+          git add .; git commit -qm "Programme de l'essai ${{ github.run_number }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" etape-b-programme
+      - name: Tests
+        shell: powershell
+        env:
+          JETON: ${{ github.token }}
+          NUMERO: ${{ matrix.numero }}
+        run: ./tests/etape-b.ps1

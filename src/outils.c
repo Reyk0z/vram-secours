@@ -1,4 +1,4 @@
-/* outils.c - petits outils de test pour Windows (etape A, machine jetable).
+/* outils.c - petits outils de test pour Windows (machine jetable).
  *   outils memoire                       etat de la memoire et des pagefiles
  *   outils pagefile P:\pagefile.sys 1024 ajoute un pagefile (perdu au redemarrage)
  *   outils pression MO SECONDES          remplit la RAM et verifie chaque page en boucle
@@ -74,13 +74,14 @@ static int ajoute(const wchar_t *f, int mo) {
 static int pression(int mo, int secondes) {
     uint64_t pages = (uint64_t)mo * 256, i, tour = 0, faux = 0;
     uint64_t *z = VirtualAlloc(NULL, (SIZE_T)mo << 20, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
-    double t0 = maintenant_ms(), dernier = t0;
+    double t0 = maintenant_ms(), dernier = t0, plein;
     if (!z) { printf("ECHEC pression : memoire refusee (%lu)\n", GetLastError()); return 2; }
     for (i = 0; i < pages; i++) {
         remplit(z + i * 512, i, 0);
         if (maintenant_ms() - dernier > 5000) { dernier = maintenant_ms(); printf("[pression] rempli %llu / %d Mo\n", i / 256, mo); memoire(); }
     }
     printf("[pression] PLEIN %d Mo en %.0f s\n", mo, (maintenant_ms() - t0) / 1000);
+    plein = maintenant_ms();
     memoire();
     while (maintenant_ms() - t0 < secondes * 1000.0 || !tour) {
         for (i = 0; i < pages; i++) {
@@ -90,6 +91,7 @@ static int pression(int mo, int secondes) {
         }
         tour++;
     }
+    printf("[pression] VITESSE %.0f Mo/s sur %llu tours, RAM pleine\n", tour * (double)mo / ((maintenant_ms() - plein) / 1000), tour);
     for (i = 0; i < pages; i++) if (!juste(z + i * 512, i, tour)) faux++;
     printf("[pression] FIN tours=%llu pages=%llu fausses=%llu %s\n", tour, pages, faux, faux ? "DONNEES FAUSSES" : "DONNEES EXACTES");
     return faux ? 1 : 0;

@@ -1,7 +1,7 @@
 name: Composants et signatures (VRAM simulee)
 on:
   push:
-    branches-ignore: [resultats]
+    branches-ignore: [resultats, etape-b]
     paths: ['verif/**', '.github/workflows/composants.yml']
 permissions:
   contents: write

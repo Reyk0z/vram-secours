@@ -1,7 +1,7 @@
 name: Etape A (VRAM simulee)
 on:
   push:
-    branches-ignore: [resultats]
+    branches-ignore: [resultats, etape-b]
     paths: ['src/**', 'tests/**', '.github/workflows/etape-a.yml']
   workflow_dispatch:
 permissions:

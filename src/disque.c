@@ -11,7 +11,8 @@
  *
  * Usage : disque --fichier F --taille-mo N --vram-mo M [--port 3260] [--doublure]
  * Commandes (port+1, 127.0.0.1) : etat | liberer | reprendre | arreter
- * Prototype de l'etape A. */
+ * Essai de la carte seule, sans disque ni pagefile : disque --essai-carte --vram-mo M
+ * Prototype. */
 #include "partage.h"
 #include "vram.h"
 
@@ -84,7 +85,7 @@ static int g_vram_active;
 static uint32_t g_vram_tenue;           /* numero de la zone que ce programme tient */
 static verrou_t g_verrou;
 static uint8_t *g_bord, *g_reprise;
-static struct { uint64_t lectures, ecritures, blocs_vram, blocs_ssd, octets_lus, octets_ecrits, connexions, erreurs, attentes, journal_max; double pire_lecture; } g_stat;
+static struct { uint64_t lectures, ecritures, blocs_vram, blocs_ssd, octets_lus, octets_ecrits, connexions, erreurs, attentes, journal_max, retards; double pire_lecture; } g_stat;
 static int g_port = 3260;
 static volatile int g_fin;
 
@@ -126,27 +127,38 @@ static void vram_active(void) {
     g_vram_active = 1;
 }
 
-static void vram_range(uint32_t bloc, const uint8_t *d) {
-    uint32_t p = bloc % (g_places ? g_places : 1);
+/* Copie n blocs entre la VRAM et d, en un transfert par suite de places. */
+static int vram_transfert(uint32_t bloc, uint8_t *d, uint32_t n, int ecrit) {
+    while (n) {
+        uint32_t p = bloc % g_places, m = g_places - p < n ? g_places - p : n;
+        int r = ecrit ? vram_ecrit((uint64_t)p * BLOC, d, m * BLOC) : vram_lit((uint64_t)p * BLOC, d, m * BLOC);
+        if (r < 0) { vram_abandonne(); return r; }
+        if (r) { g_stat.retards++; return r; }
+        bloc += m; d += (size_t)m * BLOC; n -= m;
+    }
+    return 0;
+}
+
+/* Une carte en retard n'arrete rien : le bloc reste "absent", le journal puis le SSD l'ont. */
+static void vram_range(uint32_t bloc, const uint8_t *d, uint32_t n) {
+    uint32_t i;
     if (!g_vram_active) return;
-    g_etiquette[p] = VIDE;      /* mourir ici laisse un bloc absent, jamais un bloc faux */
+    for (i = 0; i < n; i++) g_etiquette[(bloc + i) % g_places] = VIDE;   /* mourir ici laisse un bloc absent, jamais un bloc faux */
     barriere();
-    if (vram_ecrit((uint64_t)p * BLOC, d, BLOC)) { vram_abandonne(); return; }
+    if (vram_transfert(bloc, (uint8_t *)d, n, 1)) return;
     barriere();
-    g_etiquette[p] = bloc;
+    for (i = 0; i < n; i++) g_etiquette[(bloc + i) % g_places] = bloc + i;
 }
 
 /* Lit n blocs entiers. */
 static int blocs_lit(uint32_t bloc, uint8_t *d, uint32_t n) {
     uint32_t i;
     uint64_t q, k;
+    int present = 0;
     if (g_vram_active) {
         for (i = 0; i < n; i++) if (g_etiquette[(bloc + i) % g_places] != bloc + i) break;
-        if (i == n) {
-            for (i = 0; i < n; i++) if (vram_lit((uint64_t)((bloc + i) % g_places) * BLOC, d + (size_t)i * BLOC, BLOC)) break;
-            if (i == n) { g_stat.blocs_vram += n; return 0; }
-            vram_abandonne();
-        }
+        present = i == n;
+        if (present && !vram_transfert(bloc, d, n, 0)) { g_stat.blocs_vram += n; return 0; }
     }
     q = g_j->queue;             /* avant la lecture SSD : ce qui y arrive ensuite reste dans le journal */
     barriere();
@@ -156,7 +168,7 @@ static int blocs_lit(uint32_t bloc, uint8_t *d, uint32_t n) {
         if (b - bloc < n) memcpy(d + (size_t)(b - bloc) * BLOC, g_jd + (size_t)(k % JOURNAL) * BLOC, BLOC);
     }
     g_stat.blocs_ssd += n;
-    for (i = 0; i < n; i++) vram_range(bloc + i, d + (size_t)i * BLOC);
+    if (!present) vram_range(bloc, d, n);      /* present mais en retard : la VRAM a deja la bonne valeur */
     return 0;
 }
 
@@ -184,7 +196,7 @@ static int disque_ecrit(uint64_t ou, const uint8_t *d, uint32_t n) {
             }
             barriere();
             /* La VRAM avant la publication : la doublure ne doit jamais relire un vieux bloc. */
-            for (i = 0; i < nb; i++) vram_range(b0 + i, src + (size_t)i * BLOC);
+            vram_range(b0, src, nb);
             barriere();
             g_j->tete = t + nb;
             if (plein + nb > g_stat.journal_max) g_stat.journal_max = plein + nb;
@@ -219,7 +231,7 @@ static void termine_attentes(void);
  * ranger des pages chez nous pour liberer la place demandee (essai 3 : fige). */
 static int vram_demarre(void) {
     if (g_vram_active || !g_places) return 0;
-    if (vram_reserve(g_vram_octets, g_port, 1)) return -1;
+    if (vram_reserve(g_vram_octets, g_port, 1, g_j->vram_numero + 1)) return -1;
     verrou_prend(&g_verrou);
     vram_active();
     verrou_rend(&g_verrou);
@@ -726,7 +738,7 @@ static THREAD_FN commandes(void *a) {
     (void)a;
     while ((l = ecoute(g_port + 1)) == SOCK_INVALIDE) dors_ms(50);
     for (;;) {
-        char q[32], r[768];
+        char q[32], r[1024];
         int n;
         double t0;
         sock_t s = accept(l, NULL, NULL);
@@ -751,12 +763,12 @@ static THREAD_FN commandes(void *a) {
             snprintf(r, sizeof r, "arret\n");
         } else {
             snprintf(r, sizeof r,
-                "vram=%s active=%d lectures=%llu ecritures=%llu blocs_depuis_vram=%llu blocs_depuis_ssd=%llu mo_lus=%llu mo_ecrits=%llu connexions=%llu erreurs=%llu en_attente_ssd=%llu journal_max=%llu journal_plein=%llu pire_lecture_ms=%.1f\n",
+                "vram=%s active=%d lectures=%llu ecritures=%llu blocs_depuis_vram=%llu blocs_depuis_ssd=%llu mo_lus=%llu mo_ecrits=%llu connexions=%llu erreurs=%llu en_attente_ssd=%llu journal_max=%llu journal_plein=%llu retards_carte=%llu pire_lecture_ms=%.1f\n",
                 vram_nom(), g_vram_active, (unsigned long long)g_stat.lectures, (unsigned long long)g_stat.ecritures,
                 (unsigned long long)g_stat.blocs_vram, (unsigned long long)g_stat.blocs_ssd,
                 (unsigned long long)(g_stat.octets_lus >> 20), (unsigned long long)(g_stat.octets_ecrits >> 20),
                 (unsigned long long)g_stat.connexions, (unsigned long long)g_stat.erreurs,
-                (unsigned long long)(g_j->tete - g_j->queue), (unsigned long long)g_stat.journal_max, (unsigned long long)g_stat.attentes, g_stat.pire_lecture);
+                (unsigned long long)(g_j->tete - g_j->queue), (unsigned long long)g_stat.journal_max, (unsigned long long)g_stat.attentes, (unsigned long long)g_stat.retards, g_stat.pire_lecture);
         }
         verrou_rend(&g_verrou);
         envoie(s, r, (uint32_t)strlen(r));
@@ -812,13 +824,79 @@ static void suit_vram(void) {
     if (g_vram_tenue && (!g_j->vram_ouverte || g_vram_tenue != g_j->vram_numero)) { vram_libere(); g_vram_tenue = 0; }
     if (!g_vram_tenue && g_j->vram_ouverte) {
         uint32_t n = g_j->vram_numero;
-        if (!vram_reserve(g_vram_octets, g_port, 0)) g_vram_tenue = n;
+        if (!vram_reserve(g_vram_octets, g_port, 0, n)) g_vram_tenue = n;
     }
+}
+
+/* ------------------------------------------------- essai de la carte seule */
+static int croissant(const void *a, const void *b) { double x = *(const double *)a, y = *(const double *)b; return (x > y) - (x < y); }
+
+static void dit_memoire(const char *quand) {
+#ifdef _WIN32
+    MEMORYSTATUSEX m;
+    m.dwLength = sizeof m;
+    GlobalMemoryStatusEx(&m);
+    printf("[carte] %s : RAM libre %llu Mo, memoire promise restante %llu Mo\n", quand, m.ullAvailPhys >> 20, m.ullAvailPageFile >> 20);
+#else
+    printf("[carte] %s\n", quand);
+#endif
+    fflush(stdout);
+}
+
+static uint64_t hasard(uint64_t x) {
+    x += 0x9e3779b97f4a7c15ull;
+    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ull;
+    x = (x ^ (x >> 27)) * 0x94d049bb133111ebull;
+    return x ^ (x >> 31);
+}
+
+static int essai_carte(void) {
+    enum { GROS = 65536 * 4, NB = 5000 };
+    static double t[NB];
+    uint64_t *b = alloue_verrouille(GROS), o, k, faux = 0, tard = 0;
+    double t0;
+    int i, passe;
+    dit_memoire("avant");
+    t0 = maintenant_ms();
+    if (vram_reserve(g_vram_octets, g_port, 1, 1)) { printf("[carte] ECHEC : VRAM refusee\n"); return 2; }
+    printf("[carte] %s : %llu Mo reserves en %.0f ms\n", vram_nom(), (unsigned long long)(g_vram_octets >> 20), maintenant_ms() - t0);
+    dit_memoire("VRAM prise ");
+    for (passe = 0; passe < 2; passe++) {
+        t0 = maintenant_ms();
+        for (o = 0; o + GROS <= g_vram_octets; o += GROS) {
+            int r;
+            if (!passe) for (k = 0; k < GROS / 8; k++) b[k] = hasard(o + k * 8);
+            r = passe ? vram_lit(o, b, GROS) : vram_ecrit(o, b, GROS);
+            if (r < 0) { printf("[carte] ECHEC a %llu Mo\n", (unsigned long long)(o >> 20)); return 2; }
+            if (r) { tard++; dors_ms(200); o -= GROS; continue; }
+            if (passe) for (k = 0; k < GROS / 8; k++) if (b[k] != hasard(o + k * 8)) { faux++; break; }
+        }
+        printf("[carte] %s de toute la VRAM en %.2f s\n", passe ? "relecture et controle" : "ecriture", (maintenant_ms() - t0) / 1000);
+    }
+    dit_memoire("VRAM remplie");
+    for (passe = 0; passe < 4; passe++) {
+        uint32_t n = passe < 2 ? BLOC : GROS;
+        for (i = 0; i < NB; i++) {
+            o = hasard((uint64_t)i + 77) % (g_vram_octets / n) * n;
+            t0 = maintenant_ms();
+            if (passe & 1 ? vram_ecrit(o, b, n) : vram_lit(o, b, n)) tard++;
+            t[i] = (maintenant_ms() - t0) * 1000;
+        }
+        qsort(t, NB, sizeof *t, croissant);
+        printf("[carte] %s de %3u Ko au hasard : mediane %.0f us, 99 %% sous %.0f us, pire %.0f us, soit %.1f Go/s\n", passe & 1 ? "ecriture" : "lecture ",
+               n / 1024, t[NB / 2], t[NB * 99 / 100], t[NB - 1], n / t[NB / 2] / 1000);
+    }
+    t0 = maintenant_ms();
+    vram_libere();
+    printf("[carte] VRAM rendue en %.0f ms\n", maintenant_ms() - t0);
+    dit_memoire("apres");
+    printf("[carte] morceaux faux : %llu, retards : %llu : %s\n", (unsigned long long)faux, (unsigned long long)tard, faux ? "DONNEES FAUSSES" : "DONNEES EXACTES");
+    return faux ? 1 : 0;
 }
 
 int main(int argc, char **argv) {
     const char *fichier = NULL;
-    int i, j, doublure = 0;
+    int i, j, doublure = 0, essai = 0;
     sock_t l;
     for (i = 1; i < argc; i++) {
         const char *v = i + 1 < argc ? argv[i + 1] : "";
@@ -827,16 +905,18 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--vram-mo")) { g_vram_octets = (uint64_t)atoi(v) << 20; i++; }
         else if (!strcmp(argv[i], "--port")) { g_port = atoi(v); i++; }
         else if (!strcmp(argv[i], "--doublure")) doublure = 1;
+        else if (!strcmp(argv[i], "--essai-carte")) essai = 1;
         else { fprintf(stderr, "option inconnue : %s\n", argv[i]); return 1; }
     }
-    if (!fichier || !g_taille) { fprintf(stderr, "usage : disque --fichier F --taille-mo N --vram-mo M [--port P] [--doublure]\n"); return 1; }
+    if (essai && !g_vram_octets) g_vram_octets = 1024ull << 20;
+    if (!essai && (!fichier || !g_taille)) { fprintf(stderr, "usage : disque --fichier F --taille-mo N --vram-mo M [--port P] [--doublure]\n"); return 1; }
     g_places = (uint32_t)(g_vram_octets / BLOC);
     verrou_init(&g_verrou);
 
 #ifdef _WIN32
     {
         WSADATA w;
-        SIZE_T min = (SIZE_T)g_vram_octets + ((SIZE_T)JOURNAL * BLOC) + ((SIZE_T)128 << 20);
+        SIZE_T min = (SIZE_T)vram_ram(g_vram_octets) + ((SIZE_T)JOURNAL * BLOC) + ((SIZE_T)128 << 20);
         WSAStartup(MAKEWORD(2, 2), &w);
         /* Interdit a Windows de mettre CE programme dans le pagefile (risque de blocage). */
         if (!SetProcessWorkingSetSizeEx(GetCurrentProcess(), min, min + ((SIZE_T)256 << 20), QUOTA_LIMITS_HARDWS_MIN_ENABLE | QUOTA_LIMITS_HARDWS_MAX_DISABLE))
@@ -847,6 +927,8 @@ int main(int argc, char **argv) {
     signal(SIGPIPE, SIG_IGN);
     mlockall(MCL_CURRENT);
 #endif
+
+    if (essai) return essai_carte();
 
     /* Tout est reserve maintenant : aucune allocation pendant le service. */
     for (i = 0; i < MAX_CONN; i++) {
