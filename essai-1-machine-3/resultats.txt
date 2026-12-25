@@ -30,3 +30,12 @@
 10:49:44 VRAM reprise en 8 ms
 10:49:46 Disque D: direct, sans nous     : lecture 4 Ko : mediane 117 us, 99 % sous 520 us, pire 1300 us (5000 lectures)
 10:49:52 Disque C: direct, sans nous     : lecture 4 Ko : mediane 213 us, 99 % sous 418 us, pire 12348 us (5000 lectures)
+10:49:59 [disque] doublure prete, en attente
+10:49:59 [REUSSI] 3. Doublure prete - 
+10:49:59 NtCreatePagingFile : 0x00000000 ACCEPTE
+10:49:59   RAM libre 12345 / 16378 Mo ; memoire promise : reste 15409 sur 19322 Mo
+10:49:59   RAM libre 12345 / 16378 Mo ; memoire promise : reste 16304 sur 20218 Mo
+10:49:59   pagefile \??\D:\pagefile.sys : 2944 Mo, utilise 0 Mo, pic 0 Mo
+10:49:59   pagefile \??\P:\pagefile.sys : 896 Mo, utilise 0 Mo, pic 0 Mo
+10:49:59 [REUSSI] 3. Pagefile ajoute sur P: - 896 Mo
+10:49:59 --- RAM pleine : 13245 Mo demandes, soit 900 de plus que la RAM libre, pendant 60 s
