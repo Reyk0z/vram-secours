@@ -14,7 +14,7 @@ $disque = Join-Path $la 'disque.exe'
 $outils = Join-Path $la 'outils.exe'
 $mo = if ($gh) { 1152 } else { 4352 }          # disque, et VRAM prise
 $depassement = if ($gh) { 900 } else { 2500 }   # Mo demandes au-dela de la RAM libre
-$duree = if ($gh) { 60 } else { 90 }
+$duree = if ($gh) { 40 } else { 60 }
 $script:echecs = 0
 
 function Note($t) { foreach ($l in @($t)) { $x = '{0:HH:mm:ss} {1}' -f (Get-Date), $l; Write-Host $x; Add-Content $journal $x } }
@@ -79,21 +79,34 @@ function Refus {
     if ((Read-Host 'Tape LOUE pour continuer') -ne 'LOUE') { return 'annule, rien n''a ete modifie.' }
 }
 
-# Meme charge avec et sans la carte. Rend la vitesse en Mo/s, ou $null.
-function Mesure($nom, $charge) {
+# RAM libre + depassement, recalcule a chaque fois : la RAM est toujours vraiment pleine.
+function Charge {
+    $m = Get-CimInstance Win32_OperatingSystem
+    $x = [int]($m.FreePhysicalMemory / 1024) + $depassement
+    $max = [int]($m.FreeVirtualMemory / 1024) - 300
+    if ($x -gt $max) { Note "  memoire promise limitee : $max Mo au lieu de $x"; $x = $max }
+    $x
+}
+# Rend le nombre d'acces par seconde, RAM pleine.
+function Mesure($nom, $texte) {
+    $charge = Charge
     $a = Commande 'etat'
-    $p = Start-Process $outils -ArgumentList 'pression', $charge, $duree -PassThru -WindowStyle Hidden -RedirectStandardOutput "$sortie\$nom.txt" -RedirectStandardError "$sortie\$nom-erreurs.txt"
+    $p = Start-Process $outils -ArgumentList 'attentes', $charge, $duree -PassThru -WindowStyle Hidden -RedirectStandardOutput "$sortie\$nom.txt" -RedirectStandardError "$sortie\$nom-erreurs.txt"
     $null = $p.Handle
-    if (-not $p.WaitForExit(600000)) { Bilan "Charge $nom" $false 'pas finie en 10 min'; Note (Get-Content "$sortie\$nom.txt" -Tail 3); return $null }
+    if (-not $p.WaitForExit(600000)) { Bilan $texte $false 'pas fini en 10 min'; Note (Get-Content "$sortie\$nom.txt" -Tail 3); return $null }
     $b = Commande 'etat'
-    $fin = @(Get-Content "$sortie\$nom.txt") -match 'FIN|VITESSE'
+    $fin = @(Get-Content "$sortie\$nom.txt") -match 'ACCES|ATTENTE|ECHEC'
+    Note "--- $texte ($charge Mo)"
     Note $fin
-    Note ('  passe par notre disque : {0:N0} Mo ecrits, {1:N0} Mo lus, dont {2:N0} Mo depuis la carte et {3:N0} Mo depuis le SSD ; retards de la carte {4}, pire lecture {5} ms' -f
-        ((Chiffre $b 'mo_ecrits') - (Chiffre $a 'mo_ecrits')), ((Chiffre $b 'mo_lus') - (Chiffre $a 'mo_lus')),
-        (((Chiffre $b 'blocs_depuis_vram') - (Chiffre $a 'blocs_depuis_vram')) / 256), (((Chiffre $b 'blocs_depuis_ssd') - (Chiffre $a 'blocs_depuis_ssd')) / 256),
-        ((Chiffre $b 'retards_carte') - (Chiffre $a 'retards_carte')), (Chiffre $b 'pire_lecture_ms'))
-    Bilan "Charge $nom : pages exactes" ($p.ExitCode -eq 0) "code $($p.ExitCode)"
-    if ("$fin" -match 'VITESSE (\d+)') { [int]$Matches[1] }
+    if ($b -match 'mo_lus') {
+        Note ('  passe par nous : {0:N0} Mo ecrits, {1:N0} Mo lus, dont {2:N0} depuis la carte et {3:N0} depuis le SSD ; retards de la carte {4}' -f
+            ((Chiffre $b 'mo_ecrits') - (Chiffre $a 'mo_ecrits')), ((Chiffre $b 'mo_lus') - (Chiffre $a 'mo_lus')),
+            (((Chiffre $b 'blocs_depuis_vram') - (Chiffre $a 'blocs_depuis_vram')) / 256), (((Chiffre $b 'blocs_depuis_ssd') - (Chiffre $a 'blocs_depuis_ssd')) / 256),
+            ((Chiffre $b 'retards_carte') - (Chiffre $a 'retards_carte')))
+    }
+    Bilan "$texte : pages exactes" ($p.ExitCode -eq 0) "code $($p.ExitCode)"
+    Garde
+    if ("$fin" -match 'ACCES=(\d+)') { [int]$Matches[1] }
 }
 
 function Essai {
@@ -114,6 +127,10 @@ function Essai {
     Note $r
     Bilan '1. La carte : tout ecrire, tout relire, tout verifier' ($code -eq 0) "$mo Mo"
     if ($code) { return }
+
+    # --- Point de comparaison : Windows tout seul, sans rien de nous
+    & $outils pression (Charge) 5 | Out-Null       # chasse d'abord tout ce qui dort en RAM
+    $seul = Mesure 'windows-seul' 'Windows tout seul, sans nous'
 
     # --- 2 : le disque
     $sert = Lance 'principal' ''
@@ -154,23 +171,19 @@ function Essai {
     Bilan '3. Pagefile ajoute sur P:' ($code -eq 0) "$($mo - 256) Mo"
     if ($code) { return }
 
-    # --- 4 : RAM pleine, avec la carte puis sans
-    $charge = [int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024) + $depassement
-    Note "--- RAM pleine : $charge Mo demandes, soit $depassement de plus que la RAM libre, pendant $duree s"
-    Garde
-    $avec = Mesure 'avec-carte' $charge
-    $ligne = @(& $outils memoire) -match 'P:' | Select-Object -First 1; Note $ligne
-    Garde
+    # --- 4 : RAM pleine, avec la carte, sans, puis encore avec
+    $avec1 = Mesure 'avec-carte-1' 'Avec la carte'
+    Note (@(& $outils memoire) -match 'pagefile')
     Note (Commande 'liberer')
-    $sans = Mesure 'sans-carte' $charge
-    Note (Commande 'reprendre')
-    Attends "$sortie\principal.txt" '(?s)VRAM complete.*VRAM complete' 60 | Out-Null
-    if ($avec -and $sans) { Note ('[MESURE]  Vitesse de la charge : {0} Mo/s avec la carte, {1} Mo/s avec le SSD seul, soit x{2:N2}' -f $avec, $sans, ($avec / $sans)) }
+    $sans = Mesure 'sans-carte' 'Notre disque, SSD seul'
+    Note (Commande 'reprendre'); Start-Sleep 20
+    $avec2 = Mesure 'avec-carte-2' 'Avec la carte, deuxieme fois'
+    Note "[MESURE]  Acces par seconde, RAM pleine : Windows seul $seul ; avec la carte $avec1 puis $avec2 ; notre disque sans la carte $sans"
     Garde
 
     # --- 5 : pannes, RAM pleine
     Note '--- Pannes : le programme est tue 3 fois pendant que la RAM est pleine'
-    $pp = Start-Process $outils -ArgumentList 'pression', $charge, 150 -PassThru -WindowStyle Hidden -RedirectStandardOutput "$sortie\pannes.txt" -RedirectStandardError "$sortie\pannes-erreurs.txt"
+    $pp = Start-Process $outils -ArgumentList 'pression', (Charge), 150 -PassThru -WindowStyle Hidden -RedirectStandardOutput "$sortie\pannes.txt" -RedirectStandardError "$sortie\pannes-erreurs.txt"
     $null = $pp.Handle
     if (-not (Attends "$sortie\pannes.txt" 'PLEIN|ECHEC' 300)) { Bilan '5. Pannes' $false 'remplissage non termine'; return }
     foreach ($n in 1..3) {

@@ -42,6 +42,7 @@ typedef struct {
 } carte_t;
 
 static carte_t *g_c;
+static volatile LONG g_tenues;      /* cartes pas encore completement rendues */
 static char g_nom[160] = "aucune carte";
 
 template <class T> static void lache(T *&p) { if (p) { p->Release(); p = NULL; } }
@@ -146,13 +147,12 @@ static DWORD WINAPI fil_carte(void *a) {
         }
         if (c->op == FERMER) {
             detruit(c);
-            InterlockedCompareExchange(&c->etat, FAITE, DEMANDEE);
-            SetEvent(c->ev_fait);
+            InterlockedDecrement(&g_tenues);
             return 0;
         }
         r = copie(c);
         if (InterlockedCompareExchange(&c->etat, r ? RATEE : FAITE, DEMANDEE) != DEMANDEE) {
-            if (c->a_fermer) { detruit(c); return 0; }     /* rendue pendant que la carte etait bloquee */
+            if (c->a_fermer) { detruit(c); InterlockedDecrement(&g_tenues); return 0; }     /* rendue pendant que la carte etait bloquee */
             InterlockedExchange(&c->etat, LIBRE);          /* plus personne n'attend */
         }
         SetEvent(c->ev_fait);
@@ -244,8 +244,9 @@ int vram_reserve(uint64_t octets, int port, int neuve, uint32_t numero) {
     c->ev_demande = CreateEventA(NULL, FALSE, FALSE, NULL);
     c->ev_fait = CreateEventA(NULL, FALSE, FALSE, NULL);
     c->ev_borne = CreateEventA(NULL, FALSE, FALSE, NULL);
+    InterlockedIncrement(&g_tenues);
     h = CreateThread(NULL, 0, fil_carte, c, 0, &fil);
-    if (!h) goto rate;
+    if (!h) { InterlockedDecrement(&g_tenues); goto rate; }
     CloseHandle(h);
     lache(a3); lache(a); lache(f);
     g_c = c;
@@ -257,16 +258,22 @@ rate:
     return -1;
 }
 
-/* La carte est rendue par son propre fil. S'il est bloque, il le fera des qu'il pourra. */
+/* La carte est rendue par son propre fil : celui qui sert Windows n'attend jamais. */
 void vram_libere(void) {
     carte_t *c = g_c;
-    double t0 = maintenant_ms();
     g_c = NULL;
     if (!c) return;
-    while (c->etat == ABANDONNEE && maintenant_ms() - t0 < 1000) Sleep(1);
-    InterlockedExchange(&c->a_fermer, 1);
-    if (c->etat == ABANDONNEE) { erreur("carte occupee, la VRAM sera rendue des qu'elle repond", 0); return; }
-    demande(c, FERMER, 0, 0, 5000);
+    InterlockedExchange(&c->a_fermer, 1);       /* si une copie traine, le fil fermera juste apres */
+    if (c->etat == ABANDONNEE) return;
+    c->op = FERMER;
+    InterlockedExchange(&c->etat, DEMANDEE);
+    SetEvent(c->ev_demande);
+}
+
+int vram_rendue(int ms) {
+    double t0 = maintenant_ms();
+    while (g_tenues && maintenant_ms() - t0 < ms) Sleep(1);
+    return !g_tenues;
 }
 
 int vram_ecrit(uint64_t ou, const void *d, uint32_t n) {

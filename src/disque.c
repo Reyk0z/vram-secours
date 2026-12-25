@@ -231,6 +231,7 @@ static void termine_attentes(void);
  * ranger des pages chez nous pour liberer la place demandee (essai 3 : fige). */
 static int vram_demarre(void) {
     if (g_vram_active || !g_places) return 0;
+    vram_rendue(5000);
     if (vram_reserve(g_vram_octets, g_port, 1, g_j->vram_numero + 1)) return -1;
     verrou_prend(&g_verrou);
     vram_active();
@@ -756,8 +757,12 @@ static THREAD_FN commandes(void *a) {
         verrou_prend(&g_verrou);
         if (r[0]) { }
         else if (!strncmp(q, "liberer", 7)) {
+            int fini;
             vram_abandonne();
-            snprintf(r, sizeof r, "VRAM liberee en %.1f ms\n", maintenant_ms() - t0);
+            verrou_rend(&g_verrou);         /* Windows continue pendant que la carte se vide */
+            fini = vram_rendue(30000);
+            snprintf(r, sizeof r, fini ? "VRAM liberee en %.1f ms\n" : "VRAM pas encore rendue apres %.0f ms\n", maintenant_ms() - t0);
+            verrou_prend(&g_verrou);
         } else if (!strncmp(q, "arreter", 7)) {
             g_fin = 1;
             snprintf(r, sizeof r, "arret\n");
@@ -888,6 +893,7 @@ static int essai_carte(void) {
     }
     t0 = maintenant_ms();
     vram_libere();
+    vram_rendue(30000);
     printf("[carte] VRAM rendue en %.0f ms\n", maintenant_ms() - t0);
     dit_memoire("apres");
     printf("[carte] morceaux faux : %llu, retards : %llu : %s\n", (unsigned long long)faux, (unsigned long long)tard, faux ? "DONNEES FAUSSES" : "DONNEES EXACTES");

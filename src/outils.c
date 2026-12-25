@@ -2,6 +2,7 @@
  *   outils memoire                       etat de la memoire et des pagefiles
  *   outils pagefile P:\pagefile.sys 1024 ajoute un pagefile (perdu au redemarrage)
  *   outils pression MO SECONDES          remplit la RAM et verifie chaque page en boucle
+ *   outils attentes MO SECONDES          RAM pleine, acces au hasard : combien de temps on attend une page
  *   outils latence FICHIER NB            lectures de 4 Ko au hasard, sans cache Windows
  *   outils ecrire|verifier FICHIER MO    motif connu, sans cache Windows */
 #include "plateforme.h"
@@ -99,6 +100,40 @@ static int pression(int mo, int secondes) {
 
 static int compare(const void *a, const void *b) { double x = *(const double *)a, y = *(const double *)b; return (x > y) - (x < y); }
 
+/* Le vrai ressenti : on touche des pages au hasard, et on chronometre celles que Windows doit aller chercher. */
+static int attentes(int mo, int secondes) {
+    enum { MAX = 400000 };
+    uint64_t pages = (uint64_t)mo * 256, i, k, faux = 0, longues = 0;
+    uint64_t *z = VirtualAlloc(NULL, (SIZE_T)mo << 20, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    uint8_t *tour;
+    double *d, t0, total = 0;
+    SetProcessWorkingSetSize(GetCurrentProcess(), 64 << 20, (SIZE_T)-1 >> 20);
+    tour = VirtualAlloc(NULL, (SIZE_T)pages, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    d = VirtualAlloc(NULL, MAX * sizeof *d, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    if (!z || !tour || !d) { printf("ECHEC attentes : memoire refusee (%lu)\n", GetLastError()); return 2; }
+    if (!VirtualLock(tour, (SIZE_T)pages) || !VirtualLock(d, MAX * sizeof *d)) printf("[attentes] verrouillage refuse (%lu)\n", GetLastError());
+    for (i = 0; i < pages; i++) remplit(z + i * 512, i, 0);
+    printf("[attentes] PLEIN\n");
+    t0 = maintenant_ms();
+    for (k = 0; maintenant_ms() - t0 < secondes * 1000.0; k++) {
+        double a, b;
+        i = melange(k * 2 + 1) % pages;
+        a = maintenant_ms();
+        (void)*(volatile uint64_t *)(z + i * 512);
+        b = (maintenant_ms() - a) * 1000;
+        if (b > 10) { if (longues < MAX) d[longues++] = b; total += b; }
+        if (!juste(z + i * 512, i, tour[i])) faux++;
+        if (k & 1) remplit(z + i * 512, i, ++tour[i]);
+    }
+    t0 = (maintenant_ms() - t0) / 1000;
+    qsort(d, (size_t)longues, sizeof *d, compare);
+    printf("[attentes] ACCES=%.0f par seconde, dont %.0f par seconde a aller chercher (%.1f %%)\n", k / t0, longues / t0, 100.0 * longues / k);
+    if (longues) printf("[attentes] ATTENTE mediane=%.0f us, 99 %% sous %.0f us, pire %.0f us, soit %.0f %% du temps a attendre\n",
+                        d[longues / 2], d[longues * 99 / 100], d[longues - 1], total / 1e4 / t0);
+    printf("[attentes] FIN fausses=%llu %s\n", faux, faux ? "DONNEES FAUSSES" : "DONNEES EXACTES");
+    return faux ? 1 : 0;
+}
+
 static HANDLE ouvre(const wchar_t *f, int cree) {
     HANDLE h = CreateFileW(f, GENERIC_READ | GENERIC_WRITE, 0, NULL, cree ? CREATE_ALWAYS : OPEN_EXISTING, FILE_FLAG_NO_BUFFERING | FILE_FLAG_WRITE_THROUGH, NULL);
     if (h == INVALID_HANDLE_VALUE) { printf("ouverture impossible : %lu\n", GetLastError()); exit(2); }
@@ -148,6 +183,7 @@ int wmain(int c, wchar_t **v) {
     if (c == 2 && !wcscmp(v[1], L"memoire")) { memoire(); return 0; }
     if (c == 4 && !wcscmp(v[1], L"pagefile")) return ajoute(v[2], _wtoi(v[3]));
     if (c == 4 && !wcscmp(v[1], L"pression")) return pression(_wtoi(v[2]), _wtoi(v[3]));
+    if (c == 4 && !wcscmp(v[1], L"attentes")) return attentes(_wtoi(v[2]), _wtoi(v[3]));
     if (c == 4 && !wcscmp(v[1], L"latence")) return latence(v[2], _wtoi(v[3]));
     if (c == 4 && !wcscmp(v[1], L"ecrire")) return motif(v[2], _wtoi(v[3]), 1);
     if (c == 4 && !wcscmp(v[1], L"verifier")) return motif(v[2], _wtoi(v[3]), 0);

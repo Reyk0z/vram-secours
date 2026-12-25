@@ -18,7 +18,8 @@ extern "C" {
 const char *vram_nom(void);
 uint64_t vram_ram(uint64_t octets);     /* RAM a garder verrouillee pour s'en servir */
 int  vram_reserve(uint64_t octets, int port, int neuve, uint32_t numero);   /* 0 = reussi */
-void vram_libere(void);
+void vram_libere(void);                 /* rend la main tout de suite */
+int  vram_rendue(int ms);               /* attend que tout soit vraiment rendu ; 1 = oui */
 int  vram_ecrit(uint64_t ou, const void *d, uint32_t n);
 int  vram_lit(uint64_t ou, void *d, uint32_t n);
 #ifdef __cplusplus

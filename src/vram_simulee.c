@@ -29,6 +29,7 @@ int vram_reserve(uint64_t octets, int port, int neuve, uint32_t numero) {
 }
 
 void vram_libere(void) { zone_ferme(&zone); }
+int  vram_rendue(int ms) { (void)ms; return 1; }
 
 int vram_ecrit(uint64_t ou, const void *d, uint32_t n) {
     if (!zone.p || ou + n > zone.n) return -1;
