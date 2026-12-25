@@ -21,3 +21,22 @@
 [pression] tour 5, 7870 Mo, pages fausses 0, t=57 s
 [pression] tour 6, 8846 Mo, pages fausses 0, t=62 s
 [pression] tour 7, 9879 Mo, pages fausses 0, t=67 s
+[pression] tour 8, 10876 Mo, pages fausses 0, t=72 s
+[pression] tour 9, 11930 Mo, pages fausses 0, t=77 s
+[pression] tour 10, 12949 Mo, pages fausses 0, t=82 s
+[pression] tour 12, 771 Mo, pages fausses 0, t=87 s
+[pression] tour 13, 1917 Mo, pages fausses 0, t=92 s
+[pression] tour 14, 2773 Mo, pages fausses 0, t=97 s
+[pression] tour 15, 3789 Mo, pages fausses 0, t=102 s
+[pression] tour 16, 4708 Mo, pages fausses 0, t=107 s
+[pression] tour 17, 5658 Mo, pages fausses 0, t=112 s
+[pression] tour 18, 6639 Mo, pages fausses 0, t=117 s
+[pression] tour 19, 7614 Mo, pages fausses 0, t=122 s
+[pression] tour 20, 8525 Mo, pages fausses 0, t=127 s
+[pression] tour 21, 9585 Mo, pages fausses 0, t=132 s
+[pression] tour 22, 10125 Mo, pages fausses 0, t=137 s
+[pression] tour 23, 10343 Mo, pages fausses 0, t=142 s
+[pression] tour 24, 9662 Mo, pages fausses 0, t=147 s
+[pression] tour 25, 7844 Mo, pages fausses 0, t=152 s
+[pression] VITESSE 2480 Mo/s sur 26 tours, RAM pleine
+[pression] FIN tours=26 pages=3390720 fausses=0 DONNEES EXACTES

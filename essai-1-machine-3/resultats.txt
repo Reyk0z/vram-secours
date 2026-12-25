@@ -58,3 +58,17 @@
 10:53:53 [REUSSI] 5. Programme tue, 2 sur 3 - reprise en 0.6 s, VRAM retrouvee intacte par la doublure : True
 10:54:10 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=173 ecritures=0 blocs_depuis_vram=1042 blocs_depuis_ssd=0 mo_lus=4 mo_ecrits=0 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=0 journal_plein=0 retards_carte=0 pire_lecture_ms=1.1
 10:54:10 [REUSSI] 5. Programme tue, 3 sur 3 - reprise en 1.0 s, VRAM retrouvee intacte par la doublure : True
+10:55:41 [pression] FIN tours=26 pages=3390720 fausses=0 DONNEES EXACTES
+10:55:41 [REUSSI] 5. Exactitude de toutes les pages apres les pannes - 
+10:55:41   RAM libre 13281 / 16378 Mo ; memoire promise : reste 17542 sur 21987 Mo
+10:55:41   pagefile \??\D:\pagefile.sys : 4713 Mo, utilise 1318 Mo, pic 4120 Mo
+10:55:41   pagefile \??\P:\pagefile.sys : 896 Mo, utilise 101 Mo, pic 895 Mo
+10:55:45 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+10:55:45 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+10:55:45 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+10:55:45 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+10:55:45 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+10:55:45 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+10:55:45 evenement Microsoft-Windows-Ntfs 98 : Volume P: (\Device\HarddiskVolume6) is healthy.  No action is needed.
+10:55:45 evenement iScsiPrt 67 : If Digest support selected for iSCSI Session, Will use Processor support for Digest computation.
+10:55:45 === FIN : 0 echec(s), en 7 min. Windows repond toujours. ===
