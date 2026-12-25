@@ -51,3 +51,13 @@
 11:14:02 [attentes] FIN fausses=0 DONNEES EXACTES
 11:14:05   passe par nous : 1,444 Mo ecrits, 15 Mo lus, dont 15 depuis la carte et 0 depuis le SSD ; retards de la carte 0
 11:14:05 [REUSSI] Avec la carte : pages exactes - code 0
+11:14:11   pagefile \??\C:\pagefile.sys : 11015 Mo, utilise 315 Mo, pic 11015 Mo
+11:14:11   pagefile \??\P:\pagefile.sys : 896 Mo, utilise 172 Mo, pic 895 Mo
+11:14:12 VRAM liberee en 125.2 ms
+11:15:36 --- Notre disque, SSD seul (14711 Mo)
+11:15:36 [attentes] PLEIN
+11:15:36 [attentes] ACCES=1121 par seconde, dont 41 par seconde a aller chercher (3.6 %)
+11:15:36 [attentes] ATTENTE mediane=6367 us, 99 % sous 76535 us, pire 7234531 us, soit 100 % du temps a attendre
+11:15:36 [attentes] FIN fausses=0 DONNEES EXACTES
+11:15:36   passe par nous : 1,147 Mo ecrits, 37 Mo lus, dont 0 depuis la carte et 37 depuis le SSD ; retards de la carte 0
+11:15:36 [REUSSI] Notre disque, SSD seul : pages exactes - code 0
