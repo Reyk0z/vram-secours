@@ -22,3 +22,33 @@
 [pression] tour 4, 6310 Mo, pages fausses 0, t=61 s
 [pression] tour 5, 6598 Mo, pages fausses 0, t=66 s
 [pression] tour 6, 6926 Mo, pages fausses 0, t=71 s
+[pression] tour 7, 5210 Mo, pages fausses 0, t=76 s
+[pression] tour 7, 9888 Mo, pages fausses 0, t=82 s
+[pression] tour 7, 9888 Mo, pages fausses 0, t=89 s
+[pression] tour 7, 11608 Mo, pages fausses 0, t=94 s
+[pression] tour 7, 11752 Mo, pages fausses 0, t=99 s
+[pression] tour 7, 11752 Mo, pages fausses 0, t=104 s
+[pression] tour 7, 12771 Mo, pages fausses 0, t=109 s
+[pression] tour 8, 923 Mo, pages fausses 0, t=114 s
+[pression] tour 8, 967 Mo, pages fausses 0, t=119 s
+[pression] tour 8, 2213 Mo, pages fausses 0, t=124 s
+[pression] tour 8, 2796 Mo, pages fausses 0, t=130 s
+[pression] tour 8, 3005 Mo, pages fausses 0, t=135 s
+[pression] tour 8, 3625 Mo, pages fausses 0, t=140 s
+[pression] tour 8, 3968 Mo, pages fausses 0, t=145 s
+[pression] tour 8, 4250 Mo, pages fausses 0, t=150 s
+[pression] tour 8, 4596 Mo, pages fausses 0, t=155 s
+[pression] tour 8, 5173 Mo, pages fausses 0, t=160 s
+[pression] tour 8, 6003 Mo, pages fausses 0, t=165 s
+[pression] tour 8, 6752 Mo, pages fausses 0, t=170 s
+[pression] tour 8, 7543 Mo, pages fausses 0, t=175 s
+[pression] tour 8, 7982 Mo, pages fausses 0, t=180 s
+[pression] tour 8, 8602 Mo, pages fausses 0, t=185 s
+[pression] tour 8, 9718 Mo, pages fausses 0, t=190 s
+[pression] tour 8, 10397 Mo, pages fausses 0, t=195 s
+[pression] tour 8, 10937 Mo, pages fausses 0, t=200 s
+[pression] tour 8, 11813 Mo, pages fausses 0, t=205 s
+[pression] tour 8, 12508 Mo, pages fausses 0, t=210 s
+[pression] tour 8, 13415 Mo, pages fausses 0, t=215 s
+[pression] VITESSE 613 Mo/s sur 9 tours, RAM pleine
+[pression] FIN tours=9 pages=3592192 fausses=0 DONNEES EXACTES

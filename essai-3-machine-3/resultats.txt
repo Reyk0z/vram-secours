@@ -77,3 +77,17 @@
 12:49:33 [REUSSI] 5. Programme tue, 2 sur 3 - reprise en 0.6 s, VRAM retrouvee intacte par la doublure : True
 12:49:52 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=121 ecritures=10 blocs_depuis_vram=361 blocs_depuis_ssd=0 mo_lus=1 mo_ecrits=0 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=12 journal_plein=0 retards_carte=0 pire_lecture_ms=9.3 garde_en_ram_mo=36
 12:49:52 [REUSSI] 5. Programme tue, 3 sur 3 - reprise en 1.1 s, VRAM retrouvee intacte par la doublure : True
+12:53:29 [pression] FIN tours=9 pages=3592192 fausses=0 DONNEES EXACTES
+12:53:29 [REUSSI] 5. Exactitude de toutes les pages apres les pannes - 
+12:53:29   RAM libre 13343 / 16378 Mo ; memoire promise : reste 24715 sur 28511 Mo
+12:53:29   pagefile \??\D:\pagefile.sys : 11237 Mo, utilise 671 Mo, pic 10576 Mo
+12:53:29   pagefile \??\P:\pagefile.sys : 896 Mo, utilise 140 Mo, pic 895 Mo
+12:53:30 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+12:53:30 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+12:53:30 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+12:53:30 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+12:53:30 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+12:53:30 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+12:53:30 evenement Microsoft-Windows-Ntfs 98 : Volume P: (\Device\HarddiskVolume6) is healthy.  No action is needed.
+12:53:30 evenement iScsiPrt 67 : If Digest support selected for iSCSI Session, Will use Processor support for Digest computation.
+12:53:30 === FIN : 0 echec(s), en 12 min. Windows repond toujours. ===
