@@ -1,0 +1,13 @@
+13:06:53 === ETAPE B - GITHUB ACTIONS - CARTE LOGICIELLE (DE LA RAM), NE PROUVE PAS LA VITESSE ===
+13:06:53 Machine : Microsoft Windows Server 2025 Datacenter, build 10.0.26100, Microsoft Corporation Virtual Machine, 4 coeurs, 16,379 Mo de RAM
+13:06:53 Carte graphique : Microsoft Hyper-V Video, pilote 10.0.26100.1150
+13:06:57 Disque : Msft Virtual Disk, SAS, Unspecified, 150 Go
+13:06:57 Disque : Msft Virtual Disk, SAS, Unspecified, 150 Go
+13:06:57 Compression de memoire de Windows : False
+13:06:57   RAM libre 13529 / 16378 Mo ; memoire promise : reste 16695 sur 19322 Mo
+13:06:57   pagefile \??\D:\pagefile.sys : 2944 Mo, utilise 0 Mo, pic 0 Mo
+13:06:57 [carte] avant : RAM libre 13528 Mo, memoire promise restante 16695 Mo
+13:06:57 [carte] VRAM refusee : l'ouvrier ne repond pas
+13:06:57 [carte] ECHEC : VRAM refusee
+13:06:57 [ECHEC]  1. La carte : tout ecrire, tout relire, tout verifier - 1152 Mo
+13:06:57 === FIN : 1 echec(s), en 0 min. Windows repond toujours. ===
