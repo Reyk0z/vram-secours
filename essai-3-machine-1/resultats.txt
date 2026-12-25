@@ -61,3 +61,11 @@
 12:52:43 [attentes] FIN fausses=0 DONNEES EXACTES
 12:52:43   passe par nous : 1,093 Mo ecrits, 41 Mo lus, dont 0 depuis la carte et 41 depuis le SSD ; retards de la carte 0
 12:52:43 [REUSSI] Notre disque, SSD seul : pages exactes - code 0
+12:52:50 VRAM reprise en 45 ms
+12:54:04 --- Avec la carte, deuxieme fois (14726 Mo)
+12:54:04 [attentes] PLEIN
+12:54:04 [attentes] ACCES=727 par seconde, dont 47 par seconde a aller chercher (6.4 %)
+12:54:04 [attentes] ATTENTE mediane=11874 us ; 10 % sous 30, 25 % sous 226, 75 % sous 14894, 99 % sous 61152, pire 6677532 us ; 100 % du temps a attendre
+12:54:04 [attentes] FIN fausses=0 DONNEES EXACTES
+12:54:04   passe par nous : 1,043 Mo ecrits, 66 Mo lus, dont 66 depuis la carte et 0 depuis le SSD ; retards de la carte 0
+12:54:04 [REUSSI] Avec la carte, deuxieme fois : pages exactes - code 0
