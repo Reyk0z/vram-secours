@@ -81,3 +81,17 @@
 13:17:52 [REUSSI] 5. Programme de la carte tue : le SSD prend le relais - 
 13:17:52 VRAM reprise en 100 ms
 13:18:04 [REUSSI] 5. Carte reprise apres sa panne - 
+13:19:22 [pression] FIN tours=4 pages=3567616 fausses=0 DONNEES EXACTES
+13:19:22 [REUSSI] 5. Exactitude de toutes les pages apres les pannes - 
+13:19:22   RAM libre 12944 / 16378 Mo ; memoire promise : reste 27243 sur 30973 Mo
+13:19:22   pagefile \??\D:\pagefile.sys : 13698 Mo, utilise 426 Mo, pic 11186 Mo
+13:19:22   pagefile \??\P:\pagefile.sys : 896 Mo, utilise 32 Mo, pic 895 Mo
+13:19:24 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+13:19:24 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+13:19:24 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+13:19:24 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+13:19:24 evenement iScsiPrt 34 : A connection to the target was lost, but Initiator successfully reconnected to the target. Dump data contains the target name.
+13:19:24 evenement iScsiPrt 20 : Connection to the target was lost. The initiator will attempt to retry the connection.
+13:19:24 evenement Microsoft-Windows-Ntfs 98 : Volume P: (\Device\HarddiskVolume6) is healthy.  No action is needed.
+13:19:24 evenement iScsiPrt 67 : If Digest support selected for iSCSI Session, Will use Processor support for Digest computation.
+13:19:24 === FIN : 0 echec(s), en 11 min. Windows repond toujours. ===

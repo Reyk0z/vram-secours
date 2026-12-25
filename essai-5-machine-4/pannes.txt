@@ -38,3 +38,14 @@
 [pression] tour 3, 1504 Mo, pages fausses 0, t=164 s
 [pression] tour 3, 2210 Mo, pages fausses 0, t=169 s
 [pression] tour 3, 2460 Mo, pages fausses 0, t=174 s
+[pression] tour 3, 3946 Mo, pages fausses 0, t=179 s
+[pression] tour 3, 4928 Mo, pages fausses 0, t=184 s
+[pression] tour 3, 5835 Mo, pages fausses 0, t=189 s
+[pression] tour 3, 7116 Mo, pages fausses 0, t=194 s
+[pression] tour 3, 7716 Mo, pages fausses 0, t=200 s
+[pression] tour 3, 9434 Mo, pages fausses 0, t=205 s
+[pression] tour 3, 10590 Mo, pages fausses 0, t=210 s
+[pression] tour 3, 11638 Mo, pages fausses 0, t=215 s
+[pression] tour 3, 13661 Mo, pages fausses 0, t=220 s
+[pression] VITESSE 268 Mo/s sur 4 tours, RAM pleine
+[pression] FIN tours=4 pages=3567616 fausses=0 DONNEES EXACTES
