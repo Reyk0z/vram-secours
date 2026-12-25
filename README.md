@@ -16,7 +16,7 @@ Validé sur 4 machines Windows sur 4 avec la dernière version, avec une carte g
 | Programme tué brutalement : la doublure reprend le disque | ✅ 12 fois sur 12 |
 | Environ 1,37 million de pages contrôlées par machine | ✅ aucune erreur |
 
-Les [résultats bruts](docs/resultats) sont dans le dépôt.
+➡️ [Tous les résultats, machine par machine](docs/resultats)
 
 > [!WARNING]
 > **Prototype en cours de développement, pas encore pour votre PC de tous les jours.**
@@ -60,7 +60,7 @@ L'étape 1B dira si le gain est réel sur un vrai PC. **Vous avez une carte Nvid
 - [Comment ça marche](docs/fonctionnement.md) : le parcours d'une donnée, et ce qui se passe en cas de panne
 - [Refaire les essais](docs/essais.md) : sans risque pour votre PC
 - [JOURNAL.md](JOURNAL.md) : notes brutes, essai par essai
-- [Résultats bruts](docs/resultats) des machines de test
+- [Résultats des machines de test](docs/resultats), avec les fichiers bruts
 
 ## Participer
 Vous avez fait un essai, trouvé un bug ou eu une idée ? Ouvrez une **issue** : des modèles vous guident.
