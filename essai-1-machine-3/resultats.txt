@@ -39,3 +39,8 @@
 10:49:59   pagefile \??\P:\pagefile.sys : 896 Mo, utilise 0 Mo, pic 0 Mo
 10:49:59 [REUSSI] 3. Pagefile ajoute sur P: - 896 Mo
 10:49:59 --- RAM pleine : 13245 Mo demandes, soit 900 de plus que la RAM libre, pendant 60 s
+10:51:38 [pression] VITESSE 237 Mo/s sur 1 tours, RAM pleine
+10:51:38 [pression] FIN tours=1 pages=3390720 fausses=0 DONNEES EXACTES
+10:51:38   passe par notre disque : 3,693 Mo ecrits, 3,370 Mo lus, dont 3,370 Mo depuis la carte et 0 Mo depuis le SSD ; retards de la carte 0, pire lecture 4.1 ms
+10:51:38 [REUSSI] Charge avec-carte : pages exactes - code 0
+10:51:38   pagefile \??\P:\pagefile.sys : 896 Mo, utilise 104 Mo, pic 895 Mo
