@@ -1,0 +1,16 @@
+[pression] rempli 12843 / 13245 Mo
+  RAM libre 1090 / 16378 Mo ; memoire promise : reste 4814 sur 21987 Mo
+  pagefile \??\D:\pagefile.sys : 4713 Mo, utilise 1559 Mo, pic 4120 Mo
+  pagefile \??\P:\pagefile.sys : 896 Mo, utilise 103 Mo, pic 895 Mo
+[pression] rempli 12843 / 13245 Mo
+  RAM libre 1460 / 16378 Mo ; memoire promise : reste 4813 sur 21987 Mo
+  pagefile \??\D:\pagefile.sys : 4713 Mo, utilise 1909 Mo, pic 4120 Mo
+  pagefile \??\P:\pagefile.sys : 896 Mo, utilise 101 Mo, pic 895 Mo
+[pression] PLEIN 13245 Mo en 15 s
+  RAM libre 1344 / 16378 Mo ; memoire promise : reste 4823 sur 21987 Mo
+  pagefile \??\D:\pagefile.sys : 4713 Mo, utilise 2182 Mo, pic 4120 Mo
+  pagefile \??\P:\pagefile.sys : 896 Mo, utilise 109 Mo, pic 895 Mo
+[pression] tour 0, 49 Mo, pages fausses 0, t=17 s
+[pression] tour 0, 191 Mo, pages fausses 0, t=22 s
+[pression] tour 0, 2110 Mo, pages fausses 0, t=27 s
+[pression] tour 0, 5804 Mo, pages fausses 0, t=32 s
