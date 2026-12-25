@@ -70,3 +70,6 @@
 12:48:32   passe par nous : 897 Mo ecrits, 378 Mo lus, dont 379 depuis la carte et 0 depuis le SSD ; retards de la carte 0
 12:48:32 [REUSSI] Avec la carte, deuxieme fois : pages exactes - code 0
 12:48:39 [MESURE]  Acces par seconde, RAM pleine : Windows seul 47373 ; avec la carte 4047 puis 6187 ; notre disque sans la carte 3619
+12:48:41 --- Pannes : le programme est tue 3 fois pendant que la RAM est pleine
+12:49:09 vram=LOGICIELLE (WARP, donc de la RAM) active=1 lectures=508 ecritures=54 blocs_depuis_vram=6450 blocs_depuis_ssd=0 mo_lus=25 mo_ecrits=2 connexions=1 erreurs=0 en_attente_ssd=0 journal_max=86 journal_plein=0 retards_carte=0 pire_lecture_ms=0.7 garde_en_ram_mo=36
+12:49:09 [REUSSI] 5. Programme tue, 1 sur 3 - reprise en 2.3 s, VRAM retrouvee intacte par la doublure : True
