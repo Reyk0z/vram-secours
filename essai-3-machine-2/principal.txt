@@ -5,3 +5,5 @@
 [disque] Windows est connecte au disque, session 1
 [carte] LOGICIELLE (WARP, donc de la RAM) ; Windows nous en accorde 7523 Mo, deja pris 0 Mo
 [disque] VRAM complete, 38 Mo gardes en RAM
+[carte] LOGICIELLE (WARP, donc de la RAM) ; Windows nous en accorde 7523 Mo, deja pris 0 Mo
+[disque] VRAM complete, 37 Mo gardes en RAM
