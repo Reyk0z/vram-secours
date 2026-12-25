@@ -69,3 +69,4 @@
 13:15:06 [attentes] FIN fausses=0 DONNEES EXACTES
 13:15:06   passe par nous : 561 Mo ecrits, 231 Mo lus, dont 231 depuis la carte et 0 depuis le SSD ; retards de la carte 0
 13:15:06 [REUSSI] Avec la carte, deuxieme fois : pages exactes - code 0
+13:15:08 [MESURE]  Acces par seconde, RAM pleine : Windows seul 51119 ; avec la carte 5327 puis 3900 ; notre disque sans la carte 2430
