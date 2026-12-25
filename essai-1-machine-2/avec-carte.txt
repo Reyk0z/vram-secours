@@ -1,0 +1,45 @@
+[pression] rempli 13016 / 13065 Mo
+  RAM libre 1654 / 16378 Mo ; memoire promise : reste 3698 sur 20858 Mo
+  pagefile \??\C:\pagefile.sys : 3840 Mo, utilise 1282 Mo, pic 1282 Mo
+  pagefile \??\P:\pagefile.sys : 896 Mo, utilise 895 Mo, pic 895 Mo
+[pression] rempli 13016 / 13065 Mo
+  RAM libre 1658 / 16378 Mo ; memoire promise : reste 3955 sur 21114 Mo
+  pagefile \??\C:\pagefile.sys : 3904 Mo, utilise 1283 Mo, pic 1283 Mo
+  pagefile \??\P:\pagefile.sys : 896 Mo, utilise 895 Mo, pic 895 Mo
+[pression] PLEIN 13065 Mo en 21 s
+  RAM libre 1613 / 16378 Mo ; memoire promise : reste 4083 sur 21242 Mo
+  pagefile \??\C:\pagefile.sys : 3968 Mo, utilise 1284 Mo, pic 1284 Mo
+  pagefile \??\P:\pagefile.sys : 896 Mo, utilise 895 Mo, pic 895 Mo
+[pression] tour 0, 557 Mo, pages fausses 0, t=26 s
+[pression] tour 0, 587 Mo, pages fausses 0, t=31 s
+[pression] tour 0, 625 Mo, pages fausses 0, t=37 s
+[pression] tour 0, 649 Mo, pages fausses 0, t=42 s
+[pression] tour 0, 683 Mo, pages fausses 0, t=47 s
+[pression] tour 0, 723 Mo, pages fausses 0, t=52 s
+[pression] tour 0, 751 Mo, pages fausses 0, t=59 s
+[pression] tour 0, 785 Mo, pages fausses 0, t=64 s
+[pression] tour 0, 837 Mo, pages fausses 0, t=69 s
+[pression] tour 0, 883 Mo, pages fausses 0, t=74 s
+[pression] tour 0, 935 Mo, pages fausses 0, t=79 s
+[pression] tour 0, 991 Mo, pages fausses 0, t=84 s
+[pression] tour 0, 1067 Mo, pages fausses 0, t=89 s
+[pression] tour 0, 1156 Mo, pages fausses 0, t=94 s
+[pression] tour 0, 1220 Mo, pages fausses 0, t=99 s
+[pression] tour 0, 1263 Mo, pages fausses 0, t=104 s
+[pression] tour 0, 1299 Mo, pages fausses 0, t=109 s
+[pression] tour 0, 1331 Mo, pages fausses 0, t=114 s
+[pression] tour 0, 1481 Mo, pages fausses 0, t=119 s
+[pression] tour 0, 2952 Mo, pages fausses 0, t=124 s
+[pression] tour 0, 3972 Mo, pages fausses 0, t=129 s
+[pression] tour 0, 4987 Mo, pages fausses 0, t=134 s
+[pression] tour 0, 6074 Mo, pages fausses 0, t=139 s
+[pression] tour 0, 7111 Mo, pages fausses 0, t=144 s
+[pression] tour 0, 7996 Mo, pages fausses 0, t=149 s
+[pression] tour 0, 9099 Mo, pages fausses 0, t=154 s
+[pression] tour 0, 10165 Mo, pages fausses 0, t=159 s
+[pression] tour 0, 11073 Mo, pages fausses 0, t=164 s
+[pression] tour 0, 12020 Mo, pages fausses 0, t=169 s
+[pression] tour 0, 12614 Mo, pages fausses 0, t=174 s
+[pression] tour 0, 12949 Mo, pages fausses 0, t=179 s
+[pression] VITESSE 83 Mo/s sur 1 tours, RAM pleine
+[pression] FIN tours=1 pages=3344640 fausses=0 DONNEES EXACTES
