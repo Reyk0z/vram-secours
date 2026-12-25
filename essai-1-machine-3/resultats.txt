@@ -1,0 +1,32 @@
+10:49:08 === ETAPE B - GITHUB ACTIONS - CARTE LOGICIELLE (DE LA RAM), NE PROUVE PAS LA VITESSE ===
+10:49:08 Machine : Microsoft Windows Server 2025 Datacenter, build 10.0.26100, Microsoft Corporation Virtual Machine, 4 coeurs, 16,379 Mo de RAM
+10:49:09 Carte graphique : Microsoft Hyper-V Video, pilote 10.0.26100.1150
+10:49:12 Disque : Msft Virtual Disk, SAS, Unspecified, 150 Go
+10:49:12 Disque : Msft Virtual Disk, SAS, Unspecified, 150 Go
+10:49:12 Compression de memoire de Windows : False
+10:49:12   RAM libre 13679 / 16378 Mo ; memoire promise : reste 16759 sur 19322 Mo
+10:49:12   pagefile \??\D:\pagefile.sys : 2944 Mo, utilise 0 Mo, pic 0 Mo
+10:49:19 [carte] avant : RAM libre 13678 Mo, memoire promise restante 16758 Mo
+10:49:20 [carte] LOGICIELLE (WARP, donc de la RAM) ; Windows nous en accorde 7523 Mo, deja pris 0 Mo
+10:49:20 [carte] LOGICIELLE (WARP, donc de la RAM) : 1152 Mo reserves en 93 ms
+10:49:20 [carte] VRAM prise  : RAM libre 13675 Mo, memoire promise restante 15598 Mo
+10:49:20 [carte] ecriture de toute la VRAM en 1.96 s
+10:49:20 [carte] relecture et controle de toute la VRAM en 1.49 s
+10:49:20 [carte] VRAM remplie : RAM libre 12527 Mo, memoire promise restante 15603 Mo
+10:49:20 [carte] lecture  de   4 Ko au hasard : mediane 75 us, 99 % sous 123 us, pire 184 us, soit 0.1 Go/s
+10:49:20 [carte] ecriture de   4 Ko au hasard : mediane 74 us, 99 % sous 120 us, pire 216 us, soit 0.1 Go/s
+10:49:20 [carte] lecture  de 256 Ko au hasard : mediane 279 us, 99 % sous 361 us, pire 435 us, soit 0.9 Go/s
+10:49:20 [carte] ecriture de 256 Ko au hasard : mediane 270 us, 99 % sous 351 us, pire 470 us, soit 1.0 Go/s
+10:49:20 [carte] VRAM rendue en 126 ms
+10:49:20 [carte] apres : RAM libre 13043 Mo, memoire promise restante 15605 Mo
+10:49:20 [carte] morceaux faux : 0, retards : 0 : DONNEES EXACTES
+10:49:20 [REUSSI] 1. La carte : tout ecrire, tout relire, tout verifier - 1152 Mo
+10:49:41 ecrit 300 Mo en 2.2 s
+10:49:41 relu 300 Mo en 0.9 s, blocs faux : 0
+10:49:41 [REUSSI] 2. Disque P: : ecrire, relire, verifier - 300 Mo
+10:49:42 Trajet complet, depuis la carte : lecture 4 Ko : mediane 150 us, 99 % sous 228 us, pire 505 us (5000 lectures)
+10:49:42 VRAM liberee en 123.1 ms
+10:49:44 Trajet complet, depuis le SSD   : lecture 4 Ko : mediane 315 us, 99 % sous 533 us, pire 2402 us (5000 lectures)
+10:49:44 VRAM reprise en 8 ms
+10:49:46 Disque D: direct, sans nous     : lecture 4 Ko : mediane 117 us, 99 % sous 520 us, pire 1300 us (5000 lectures)
+10:49:52 Disque C: direct, sans nous     : lecture 4 Ko : mediane 213 us, 99 % sous 418 us, pire 12348 us (5000 lectures)
